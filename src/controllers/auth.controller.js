@@ -354,6 +354,19 @@ const MIN_PASSWORD = 8;
 // they are one inbox.
 const normaliseEmail = (email) => (typeof email === 'string' ? email.trim().toLowerCase() : '');
 
+// OTP_BYPASS_EMAILS: comma-separated emails whose password login skips the
+// emailed code and signs straight in (test accounts on addresses that cannot
+// receive mail). Case-insensitive and trimmed; empty or unset means nobody
+// bypasses. Read on every call, so changing the env var needs no code change.
+function isOtpBypassed(email) {
+  if (!email) return false;
+  return (process.env.OTP_BYPASS_EMAILS || '')
+    .split(',')
+    .map(normaliseEmail)
+    .filter(Boolean)
+    .includes(email);
+}
+
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
@@ -496,6 +509,13 @@ async function login(req, res) {
           status: 403,
         },
       });
+    }
+
+    // Allow-listed test account (OTP_BYPASS_EMAILS): no code, the same
+    // session a correct /login/verify-otp would start.
+    if (isOtpBypassed(email)) {
+      console.warn(`login: OTP bypass used for user ${user.id} (OTP_BYPASS_EMAILS)`);
+      return await startSession(res, user, deviceId, false);
     }
 
     const coolingDown = codeRecentlySent(user);
@@ -840,5 +860,5 @@ module.exports = {
   googleSignIn, appleSignIn, refreshAccessToken, logout,
   register, login, verifyLoginOtp, verifyOtp, resendOtp, forgotPassword, resetPassword,
   // Exported for auth.test.js — pure, no DB.
-  decideLogin, IDLE_RELEASE_MS,
+  decideLogin, IDLE_RELEASE_MS, isOtpBypassed,
 };
