@@ -411,6 +411,16 @@ exports.Prisma.TestScalarFieldEnum = {
   isPublished: 'isPublished',
   notifiedAt: 'notifiedAt',
   isLocked: 'isLocked',
+  folderId: 'folderId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TestFolderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  parentId: 'parentId',
+  sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -645,6 +655,7 @@ exports.Prisma.ModelName = {
   SavedVideo: 'SavedVideo',
   LessonProgress: 'LessonProgress',
   Test: 'Test',
+  TestFolder: 'TestFolder',
   TestQuestion: 'TestQuestion',
   TestImage: 'TestImage',
   TestAttempt: 'TestAttempt',

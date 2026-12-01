@@ -27,6 +27,9 @@ const TEST_SELECT = {
   instructions: true,
   course: { select: { id: true, title: true } },
   courseType: { select: { id: true, title: true } },
+  // Tests folder (navigation only). Null = unfiled.
+  folderId: true,
+  folder: { select: { id: true, name: true } },
   totalQuestions: true, durationMinutes: true,
   marksCorrect: true, marksIncorrect: true,
   isPublished: true, isLocked: true, notifiedAt: true, createdAt: true, updatedAt: true,
@@ -45,6 +48,20 @@ function shapeTest(test) {
 }
 
 
+/**
+ * A test's folder from a request body: null/undefined/"" = no folder.
+ * Returns { id } or { error, status }.
+ */
+async function resolveFolderId(raw) {
+  if (raw === undefined || raw === null || raw === '' || raw === 'none') return { id: null };
+  const id = Number(raw);
+  if (!Number.isInteger(id) || id < 1) return { error: 'folderId must be a folder id or null', status: 400 };
+  const folder = await prisma.testFolder.findUnique({ where: { id }, select: { id: true } });
+  if (!folder) return { error: 'Folder not found', status: 404 };
+  return { id };
+}
+
+
 // POST /api/admin/courses/:courseId/tests
 async function createTest(req, res) {
   try {
@@ -56,7 +73,7 @@ async function createTest(req, res) {
     const course = await prisma.course.findUnique({ where: { id: courseId }, select: { id: true } });
     if (!course) return res.status(404).json({ error: { message: 'Course not found' } });
 
-    const { name, type, courseTypeId, totalQuestions, durationMinutes, marksCorrect, marksIncorrect, instructions } = req.body ?? {};
+    const { name, type, courseTypeId, totalQuestions, durationMinutes, marksCorrect, marksIncorrect, instructions, folderId } = req.body ?? {};
 
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
       return res.status(400).json({ error: { message: 'name is required' } });
@@ -95,10 +112,14 @@ async function createTest(req, res) {
       }
     }
 
+    const folder = await resolveFolderId(folderId);
+    if (folder.error) return res.status(folder.status).json({ error: { message: folder.error } });
+
     const test = await prisma.test.create({
       data: {
         courseId,
         courseTypeId: typeId,
+        folderId: folder.id,
         name: name.trim(),
         type: type ?? 'GRAND_TEST',
         totalQuestions: Number(totalQuestions),
@@ -119,7 +140,7 @@ async function createTest(req, res) {
 }
 
 
-// GET /api/admin/tests?courseId=&type=&isPublished=
+// GET /api/admin/tests?courseId=&courseTypeId=&folderId=<id|none>&type=&isPublished=
 async function listTests(req, res) {
   try {
     const where = {};
@@ -136,6 +157,19 @@ async function listTests(req, res) {
         return res.status(400).json({ error: { message: 'courseTypeId must be an integer' } });
       }
       where.courseTypeId = courseTypeId;
+    }
+
+    // folderId=none (or unfiled) = tests in no folder.
+    if (req.query.folderId !== undefined) {
+      if (req.query.folderId === 'none' || req.query.folderId === 'unfiled') {
+        where.folderId = null;
+      } else {
+        const folderId = Number(req.query.folderId);
+        if (!Number.isInteger(folderId)) {
+          return res.status(400).json({ error: { message: 'folderId must be an integer or "none"' } });
+        }
+        where.folderId = folderId;
+      }
     }
 
     if (req.query.type !== undefined) {
@@ -1177,6 +1211,15 @@ async function updateTest(req, res) {
       }
     }
 
+    // The folder is navigation only — it changes neither who sees the paper
+    // nor how it is marked — so it can move at any time, even when locked,
+    // and never unpublishes.
+    if (body.folderId !== undefined) {
+      const folder = await resolveFolderId(body.folderId);
+      if (folder.error) return res.status(folder.status).json({ error: { message: folder.error } });
+      data.folderId = folder.id;
+    }
+
     const touched = EDITABLE_WHEN_UNTOUCHED.filter((f) => body[f] !== undefined);
     if (touched.length > 0 && test._count.attempts > 0) {
       return res.status(409).json({
@@ -1633,6 +1676,7 @@ async function deleteTestQuestion(req, res) {
 
 
 module.exports = {
+  resolveFolderId,
   createTest, updateTest, listTests, uploadTestQuestions,
   clearTestQuestions, publishTest, previewTest,
   uploadTestImages, listTestImages, deleteTestImage,
