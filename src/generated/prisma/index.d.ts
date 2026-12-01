@@ -144,6 +144,11 @@ export type LessonProgress = $Result.DefaultSelection<Prisma.$LessonProgressPayl
  */
 export type Test = $Result.DefaultSelection<Prisma.$TestPayload>
 /**
+ * Model TestFolder
+ * 
+ */
+export type TestFolder = $Result.DefaultSelection<Prisma.$TestFolderPayload>
+/**
  * Model TestQuestion
  * 
  */
@@ -701,6 +706,16 @@ export class PrismaClient<
     * ```
     */
   get test(): Prisma.TestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.testFolder`: Exposes CRUD operations for the **TestFolder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TestFolders
+    * const testFolders = await prisma.testFolder.findMany()
+    * ```
+    */
+  get testFolder(): Prisma.TestFolderDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.testQuestion`: Exposes CRUD operations for the **TestQuestion** model.
@@ -1294,6 +1309,7 @@ export namespace Prisma {
     SavedVideo: 'SavedVideo',
     LessonProgress: 'LessonProgress',
     Test: 'Test',
+    TestFolder: 'TestFolder',
     TestQuestion: 'TestQuestion',
     TestImage: 'TestImage',
     TestAttempt: 'TestAttempt',
@@ -1321,7 +1337,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "admin" | "subject" | "topic" | "session" | "course" | "courseType" | "chapter" | "lesson" | "lessonVideo" | "lessonPlan" | "plan" | "subscription" | "question" | "questionOption" | "quiz" | "quizQuestion" | "tag" | "questionTag" | "quizAttempt" | "attemptAnswer" | "savedQuestion" | "savedLesson" | "savedVideo" | "lessonProgress" | "test" | "testQuestion" | "testImage" | "testAttempt" | "testAttemptAnswer" | "lessonComment" | "commentReport" | "dailyQuizAttempt" | "dailyQuizAnswer" | "rapidRecall" | "rapidRecallCard" | "fcmToken" | "notification"
+      modelProps: "user" | "admin" | "subject" | "topic" | "session" | "course" | "courseType" | "chapter" | "lesson" | "lessonVideo" | "lessonPlan" | "plan" | "subscription" | "question" | "questionOption" | "quiz" | "quizQuestion" | "tag" | "questionTag" | "quizAttempt" | "attemptAnswer" | "savedQuestion" | "savedLesson" | "savedVideo" | "lessonProgress" | "test" | "testFolder" | "testQuestion" | "testImage" | "testAttempt" | "testAttemptAnswer" | "lessonComment" | "commentReport" | "dailyQuizAttempt" | "dailyQuizAnswer" | "rapidRecall" | "rapidRecallCard" | "fcmToken" | "notification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3249,6 +3265,80 @@ export namespace Prisma {
           }
         }
       }
+      TestFolder: {
+        payload: Prisma.$TestFolderPayload<ExtArgs>
+        fields: Prisma.TestFolderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TestFolderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TestFolderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          findFirst: {
+            args: Prisma.TestFolderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TestFolderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          findMany: {
+            args: Prisma.TestFolderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>[]
+          }
+          create: {
+            args: Prisma.TestFolderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          createMany: {
+            args: Prisma.TestFolderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TestFolderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>[]
+          }
+          delete: {
+            args: Prisma.TestFolderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          update: {
+            args: Prisma.TestFolderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          deleteMany: {
+            args: Prisma.TestFolderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TestFolderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TestFolderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>[]
+          }
+          upsert: {
+            args: Prisma.TestFolderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TestFolderPayload>
+          }
+          aggregate: {
+            args: Prisma.TestFolderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTestFolder>
+          }
+          groupBy: {
+            args: Prisma.TestFolderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TestFolderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TestFolderCountArgs<ExtArgs>
+            result: $Utils.Optional<TestFolderCountAggregateOutputType> | number
+          }
+        }
+      }
       TestQuestion: {
         payload: Prisma.$TestQuestionPayload<ExtArgs>
         fields: Prisma.TestQuestionFieldRefs
@@ -4286,6 +4376,7 @@ export namespace Prisma {
     savedVideo?: SavedVideoOmit
     lessonProgress?: LessonProgressOmit
     test?: TestOmit
+    testFolder?: TestFolderOmit
     testQuestion?: TestQuestionOmit
     testImage?: TestImageOmit
     testAttempt?: TestAttemptOmit
@@ -5213,6 +5304,46 @@ export namespace Prisma {
    */
   export type TestCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TestImageWhereInput
+  }
+
+
+  /**
+   * Count Type TestFolderCountOutputType
+   */
+
+  export type TestFolderCountOutputType = {
+    children: number
+    tests: number
+  }
+
+  export type TestFolderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | TestFolderCountOutputTypeCountChildrenArgs
+    tests?: boolean | TestFolderCountOutputTypeCountTestsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TestFolderCountOutputType without action
+   */
+  export type TestFolderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolderCountOutputType
+     */
+    select?: TestFolderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TestFolderCountOutputType without action
+   */
+  export type TestFolderCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TestFolderWhereInput
+  }
+
+  /**
+   * TestFolderCountOutputType without action
+   */
+  export type TestFolderCountOutputTypeCountTestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TestWhereInput
   }
 
 
@@ -35937,6 +36068,7 @@ export namespace Prisma {
     durationMinutes: number | null
     marksCorrect: number | null
     marksIncorrect: number | null
+    folderId: number | null
   }
 
   export type TestSumAggregateOutputType = {
@@ -35947,6 +36079,7 @@ export namespace Prisma {
     durationMinutes: number | null
     marksCorrect: number | null
     marksIncorrect: number | null
+    folderId: number | null
   }
 
   export type TestMinAggregateOutputType = {
@@ -35963,6 +36096,7 @@ export namespace Prisma {
     isPublished: boolean | null
     notifiedAt: Date | null
     isLocked: boolean | null
+    folderId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -35981,6 +36115,7 @@ export namespace Prisma {
     isPublished: boolean | null
     notifiedAt: Date | null
     isLocked: boolean | null
+    folderId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -35999,6 +36134,7 @@ export namespace Prisma {
     isPublished: number
     notifiedAt: number
     isLocked: number
+    folderId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -36013,6 +36149,7 @@ export namespace Prisma {
     durationMinutes?: true
     marksCorrect?: true
     marksIncorrect?: true
+    folderId?: true
   }
 
   export type TestSumAggregateInputType = {
@@ -36023,6 +36160,7 @@ export namespace Prisma {
     durationMinutes?: true
     marksCorrect?: true
     marksIncorrect?: true
+    folderId?: true
   }
 
   export type TestMinAggregateInputType = {
@@ -36039,6 +36177,7 @@ export namespace Prisma {
     isPublished?: true
     notifiedAt?: true
     isLocked?: true
+    folderId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -36057,6 +36196,7 @@ export namespace Prisma {
     isPublished?: true
     notifiedAt?: true
     isLocked?: true
+    folderId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -36075,6 +36215,7 @@ export namespace Prisma {
     isPublished?: true
     notifiedAt?: true
     isLocked?: true
+    folderId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -36180,6 +36321,7 @@ export namespace Prisma {
     isPublished: boolean
     notifiedAt: Date | null
     isLocked: boolean
+    folderId: number | null
     createdAt: Date
     updatedAt: Date
     _count: TestCountAggregateOutputType | null
@@ -36217,10 +36359,12 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: boolean
     isLocked?: boolean
+    folderId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
     questions?: boolean | Test$questionsArgs<ExtArgs>
     attempts?: boolean | Test$attemptsArgs<ExtArgs>
     images?: boolean | Test$imagesArgs<ExtArgs>
@@ -36241,10 +36385,12 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: boolean
     isLocked?: boolean
+    folderId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
   }, ExtArgs["result"]["test"]>
 
   export type TestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -36261,10 +36407,12 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: boolean
     isLocked?: boolean
+    folderId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
   }, ExtArgs["result"]["test"]>
 
   export type TestSelectScalar = {
@@ -36281,14 +36429,16 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: boolean
     isLocked?: boolean
+    folderId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type TestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "courseId" | "courseTypeId" | "name" | "instructions" | "type" | "totalQuestions" | "durationMinutes" | "marksCorrect" | "marksIncorrect" | "isPublished" | "notifiedAt" | "isLocked" | "createdAt" | "updatedAt", ExtArgs["result"]["test"]>
+  export type TestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "courseId" | "courseTypeId" | "name" | "instructions" | "type" | "totalQuestions" | "durationMinutes" | "marksCorrect" | "marksIncorrect" | "isPublished" | "notifiedAt" | "isLocked" | "folderId" | "createdAt" | "updatedAt", ExtArgs["result"]["test"]>
   export type TestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
     questions?: boolean | Test$questionsArgs<ExtArgs>
     attempts?: boolean | Test$attemptsArgs<ExtArgs>
     images?: boolean | Test$imagesArgs<ExtArgs>
@@ -36297,10 +36447,12 @@ export namespace Prisma {
   export type TestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
   }
   export type TestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     course?: boolean | CourseDefaultArgs<ExtArgs>
     courseType?: boolean | Test$courseTypeArgs<ExtArgs>
+    folder?: boolean | Test$folderArgs<ExtArgs>
   }
 
   export type $TestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -36308,6 +36460,7 @@ export namespace Prisma {
     objects: {
       course: Prisma.$CoursePayload<ExtArgs>
       courseType: Prisma.$CourseTypePayload<ExtArgs> | null
+      folder: Prisma.$TestFolderPayload<ExtArgs> | null
       questions: Prisma.$TestQuestionPayload<ExtArgs>[]
       attempts: Prisma.$TestAttemptPayload<ExtArgs>[]
       images: Prisma.$TestImagePayload<ExtArgs>[]
@@ -36326,6 +36479,7 @@ export namespace Prisma {
       isPublished: boolean
       notifiedAt: Date | null
       isLocked: boolean
+      folderId: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["test"]>
@@ -36724,6 +36878,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     course<T extends CourseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CourseDefaultArgs<ExtArgs>>): Prisma__CourseClient<$Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     courseType<T extends Test$courseTypeArgs<ExtArgs> = {}>(args?: Subset<T, Test$courseTypeArgs<ExtArgs>>): Prisma__CourseTypeClient<$Result.GetResult<Prisma.$CourseTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    folder<T extends Test$folderArgs<ExtArgs> = {}>(args?: Subset<T, Test$folderArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     questions<T extends Test$questionsArgs<ExtArgs> = {}>(args?: Subset<T, Test$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     attempts<T extends Test$attemptsArgs<ExtArgs> = {}>(args?: Subset<T, Test$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     images<T extends Test$imagesArgs<ExtArgs> = {}>(args?: Subset<T, Test$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -36769,6 +36924,7 @@ export namespace Prisma {
     readonly isPublished: FieldRef<"Test", 'Boolean'>
     readonly notifiedAt: FieldRef<"Test", 'DateTime'>
     readonly isLocked: FieldRef<"Test", 'Boolean'>
+    readonly folderId: FieldRef<"Test", 'Int'>
     readonly createdAt: FieldRef<"Test", 'DateTime'>
     readonly updatedAt: FieldRef<"Test", 'DateTime'>
   }
@@ -37200,6 +37356,25 @@ export namespace Prisma {
   }
 
   /**
+   * Test.folder
+   */
+  export type Test$folderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    where?: TestFolderWhereInput
+  }
+
+  /**
    * Test.questions
    */
   export type Test$questionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -37287,6 +37462,1210 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TestFolder
+   */
+
+  export type AggregateTestFolder = {
+    _count: TestFolderCountAggregateOutputType | null
+    _avg: TestFolderAvgAggregateOutputType | null
+    _sum: TestFolderSumAggregateOutputType | null
+    _min: TestFolderMinAggregateOutputType | null
+    _max: TestFolderMaxAggregateOutputType | null
+  }
+
+  export type TestFolderAvgAggregateOutputType = {
+    id: number | null
+    parentId: number | null
+    sortOrder: number | null
+  }
+
+  export type TestFolderSumAggregateOutputType = {
+    id: number | null
+    parentId: number | null
+    sortOrder: number | null
+  }
+
+  export type TestFolderMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    parentId: number | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TestFolderMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    parentId: number | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TestFolderCountAggregateOutputType = {
+    id: number
+    name: number
+    parentId: number
+    sortOrder: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TestFolderAvgAggregateInputType = {
+    id?: true
+    parentId?: true
+    sortOrder?: true
+  }
+
+  export type TestFolderSumAggregateInputType = {
+    id?: true
+    parentId?: true
+    sortOrder?: true
+  }
+
+  export type TestFolderMinAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TestFolderMaxAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TestFolderCountAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TestFolderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TestFolder to aggregate.
+     */
+    where?: TestFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TestFolders to fetch.
+     */
+    orderBy?: TestFolderOrderByWithRelationInput | TestFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TestFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TestFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TestFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TestFolders
+    **/
+    _count?: true | TestFolderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TestFolderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TestFolderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TestFolderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TestFolderMaxAggregateInputType
+  }
+
+  export type GetTestFolderAggregateType<T extends TestFolderAggregateArgs> = {
+        [P in keyof T & keyof AggregateTestFolder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTestFolder[P]>
+      : GetScalarType<T[P], AggregateTestFolder[P]>
+  }
+
+
+
+
+  export type TestFolderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TestFolderWhereInput
+    orderBy?: TestFolderOrderByWithAggregationInput | TestFolderOrderByWithAggregationInput[]
+    by: TestFolderScalarFieldEnum[] | TestFolderScalarFieldEnum
+    having?: TestFolderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TestFolderCountAggregateInputType | true
+    _avg?: TestFolderAvgAggregateInputType
+    _sum?: TestFolderSumAggregateInputType
+    _min?: TestFolderMinAggregateInputType
+    _max?: TestFolderMaxAggregateInputType
+  }
+
+  export type TestFolderGroupByOutputType = {
+    id: number
+    name: string
+    parentId: number | null
+    sortOrder: number
+    createdAt: Date
+    updatedAt: Date
+    _count: TestFolderCountAggregateOutputType | null
+    _avg: TestFolderAvgAggregateOutputType | null
+    _sum: TestFolderSumAggregateOutputType | null
+    _min: TestFolderMinAggregateOutputType | null
+    _max: TestFolderMaxAggregateOutputType | null
+  }
+
+  type GetTestFolderGroupByPayload<T extends TestFolderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TestFolderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TestFolderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TestFolderGroupByOutputType[P]>
+            : GetScalarType<T[P], TestFolderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TestFolderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+    children?: boolean | TestFolder$childrenArgs<ExtArgs>
+    tests?: boolean | TestFolder$testsArgs<ExtArgs>
+    _count?: boolean | TestFolderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["testFolder"]>
+
+  export type TestFolderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["testFolder"]>
+
+  export type TestFolderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["testFolder"]>
+
+  export type TestFolderSelectScalar = {
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TestFolderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "parentId" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["testFolder"]>
+  export type TestFolderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+    children?: boolean | TestFolder$childrenArgs<ExtArgs>
+    tests?: boolean | TestFolder$testsArgs<ExtArgs>
+    _count?: boolean | TestFolderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TestFolderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+  }
+  export type TestFolderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | TestFolder$parentArgs<ExtArgs>
+  }
+
+  export type $TestFolderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TestFolder"
+    objects: {
+      parent: Prisma.$TestFolderPayload<ExtArgs> | null
+      children: Prisma.$TestFolderPayload<ExtArgs>[]
+      tests: Prisma.$TestPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      parentId: number | null
+      sortOrder: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["testFolder"]>
+    composites: {}
+  }
+
+  type TestFolderGetPayload<S extends boolean | null | undefined | TestFolderDefaultArgs> = $Result.GetResult<Prisma.$TestFolderPayload, S>
+
+  type TestFolderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TestFolderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: TestFolderCountAggregateInputType | true
+    }
+
+  export interface TestFolderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TestFolder'], meta: { name: 'TestFolder' } }
+    /**
+     * Find zero or one TestFolder that matches the filter.
+     * @param {TestFolderFindUniqueArgs} args - Arguments to find a TestFolder
+     * @example
+     * // Get one TestFolder
+     * const testFolder = await prisma.testFolder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TestFolderFindUniqueArgs>(args: SelectSubset<T, TestFolderFindUniqueArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TestFolder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TestFolderFindUniqueOrThrowArgs} args - Arguments to find a TestFolder
+     * @example
+     * // Get one TestFolder
+     * const testFolder = await prisma.testFolder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TestFolderFindUniqueOrThrowArgs>(args: SelectSubset<T, TestFolderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TestFolder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderFindFirstArgs} args - Arguments to find a TestFolder
+     * @example
+     * // Get one TestFolder
+     * const testFolder = await prisma.testFolder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TestFolderFindFirstArgs>(args?: SelectSubset<T, TestFolderFindFirstArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TestFolder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderFindFirstOrThrowArgs} args - Arguments to find a TestFolder
+     * @example
+     * // Get one TestFolder
+     * const testFolder = await prisma.testFolder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TestFolderFindFirstOrThrowArgs>(args?: SelectSubset<T, TestFolderFindFirstOrThrowArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TestFolders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TestFolders
+     * const testFolders = await prisma.testFolder.findMany()
+     * 
+     * // Get first 10 TestFolders
+     * const testFolders = await prisma.testFolder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const testFolderWithIdOnly = await prisma.testFolder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TestFolderFindManyArgs>(args?: SelectSubset<T, TestFolderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TestFolder.
+     * @param {TestFolderCreateArgs} args - Arguments to create a TestFolder.
+     * @example
+     * // Create one TestFolder
+     * const TestFolder = await prisma.testFolder.create({
+     *   data: {
+     *     // ... data to create a TestFolder
+     *   }
+     * })
+     * 
+     */
+    create<T extends TestFolderCreateArgs>(args: SelectSubset<T, TestFolderCreateArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TestFolders.
+     * @param {TestFolderCreateManyArgs} args - Arguments to create many TestFolders.
+     * @example
+     * // Create many TestFolders
+     * const testFolder = await prisma.testFolder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TestFolderCreateManyArgs>(args?: SelectSubset<T, TestFolderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TestFolders and returns the data saved in the database.
+     * @param {TestFolderCreateManyAndReturnArgs} args - Arguments to create many TestFolders.
+     * @example
+     * // Create many TestFolders
+     * const testFolder = await prisma.testFolder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TestFolders and only return the `id`
+     * const testFolderWithIdOnly = await prisma.testFolder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TestFolderCreateManyAndReturnArgs>(args?: SelectSubset<T, TestFolderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TestFolder.
+     * @param {TestFolderDeleteArgs} args - Arguments to delete one TestFolder.
+     * @example
+     * // Delete one TestFolder
+     * const TestFolder = await prisma.testFolder.delete({
+     *   where: {
+     *     // ... filter to delete one TestFolder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TestFolderDeleteArgs>(args: SelectSubset<T, TestFolderDeleteArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TestFolder.
+     * @param {TestFolderUpdateArgs} args - Arguments to update one TestFolder.
+     * @example
+     * // Update one TestFolder
+     * const testFolder = await prisma.testFolder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TestFolderUpdateArgs>(args: SelectSubset<T, TestFolderUpdateArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TestFolders.
+     * @param {TestFolderDeleteManyArgs} args - Arguments to filter TestFolders to delete.
+     * @example
+     * // Delete a few TestFolders
+     * const { count } = await prisma.testFolder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TestFolderDeleteManyArgs>(args?: SelectSubset<T, TestFolderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TestFolders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TestFolders
+     * const testFolder = await prisma.testFolder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TestFolderUpdateManyArgs>(args: SelectSubset<T, TestFolderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TestFolders and returns the data updated in the database.
+     * @param {TestFolderUpdateManyAndReturnArgs} args - Arguments to update many TestFolders.
+     * @example
+     * // Update many TestFolders
+     * const testFolder = await prisma.testFolder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TestFolders and only return the `id`
+     * const testFolderWithIdOnly = await prisma.testFolder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TestFolderUpdateManyAndReturnArgs>(args: SelectSubset<T, TestFolderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TestFolder.
+     * @param {TestFolderUpsertArgs} args - Arguments to update or create a TestFolder.
+     * @example
+     * // Update or create a TestFolder
+     * const testFolder = await prisma.testFolder.upsert({
+     *   create: {
+     *     // ... data to create a TestFolder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TestFolder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TestFolderUpsertArgs>(args: SelectSubset<T, TestFolderUpsertArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TestFolders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderCountArgs} args - Arguments to filter TestFolders to count.
+     * @example
+     * // Count the number of TestFolders
+     * const count = await prisma.testFolder.count({
+     *   where: {
+     *     // ... the filter for the TestFolders we want to count
+     *   }
+     * })
+    **/
+    count<T extends TestFolderCountArgs>(
+      args?: Subset<T, TestFolderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TestFolderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TestFolder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TestFolderAggregateArgs>(args: Subset<T, TestFolderAggregateArgs>): Prisma.PrismaPromise<GetTestFolderAggregateType<T>>
+
+    /**
+     * Group by TestFolder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TestFolderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TestFolderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TestFolderGroupByArgs['orderBy'] }
+        : { orderBy?: TestFolderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TestFolderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTestFolderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TestFolder model
+   */
+  readonly fields: TestFolderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TestFolder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TestFolderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    parent<T extends TestFolder$parentArgs<ExtArgs> = {}>(args?: Subset<T, TestFolder$parentArgs<ExtArgs>>): Prisma__TestFolderClient<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends TestFolder$childrenArgs<ExtArgs> = {}>(args?: Subset<T, TestFolder$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tests<T extends TestFolder$testsArgs<ExtArgs> = {}>(args?: Subset<T, TestFolder$testsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TestFolder model
+   */
+  interface TestFolderFieldRefs {
+    readonly id: FieldRef<"TestFolder", 'Int'>
+    readonly name: FieldRef<"TestFolder", 'String'>
+    readonly parentId: FieldRef<"TestFolder", 'Int'>
+    readonly sortOrder: FieldRef<"TestFolder", 'Int'>
+    readonly createdAt: FieldRef<"TestFolder", 'DateTime'>
+    readonly updatedAt: FieldRef<"TestFolder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TestFolder findUnique
+   */
+  export type TestFolderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which TestFolder to fetch.
+     */
+    where: TestFolderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder findUniqueOrThrow
+   */
+  export type TestFolderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which TestFolder to fetch.
+     */
+    where: TestFolderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder findFirst
+   */
+  export type TestFolderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which TestFolder to fetch.
+     */
+    where?: TestFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TestFolders to fetch.
+     */
+    orderBy?: TestFolderOrderByWithRelationInput | TestFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TestFolders.
+     */
+    cursor?: TestFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TestFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TestFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TestFolders.
+     */
+    distinct?: TestFolderScalarFieldEnum | TestFolderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder findFirstOrThrow
+   */
+  export type TestFolderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which TestFolder to fetch.
+     */
+    where?: TestFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TestFolders to fetch.
+     */
+    orderBy?: TestFolderOrderByWithRelationInput | TestFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TestFolders.
+     */
+    cursor?: TestFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TestFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TestFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TestFolders.
+     */
+    distinct?: TestFolderScalarFieldEnum | TestFolderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder findMany
+   */
+  export type TestFolderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which TestFolders to fetch.
+     */
+    where?: TestFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TestFolders to fetch.
+     */
+    orderBy?: TestFolderOrderByWithRelationInput | TestFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TestFolders.
+     */
+    cursor?: TestFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TestFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TestFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TestFolders.
+     */
+    distinct?: TestFolderScalarFieldEnum | TestFolderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder create
+   */
+  export type TestFolderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TestFolder.
+     */
+    data: XOR<TestFolderCreateInput, TestFolderUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder createMany
+   */
+  export type TestFolderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TestFolders.
+     */
+    data: TestFolderCreateManyInput | TestFolderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TestFolder createManyAndReturn
+   */
+  export type TestFolderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * The data used to create many TestFolders.
+     */
+    data: TestFolderCreateManyInput | TestFolderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TestFolder update
+   */
+  export type TestFolderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TestFolder.
+     */
+    data: XOR<TestFolderUpdateInput, TestFolderUncheckedUpdateInput>
+    /**
+     * Choose, which TestFolder to update.
+     */
+    where: TestFolderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder updateMany
+   */
+  export type TestFolderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TestFolders.
+     */
+    data: XOR<TestFolderUpdateManyMutationInput, TestFolderUncheckedUpdateManyInput>
+    /**
+     * Filter which TestFolders to update
+     */
+    where?: TestFolderWhereInput
+    /**
+     * Limit how many TestFolders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TestFolder updateManyAndReturn
+   */
+  export type TestFolderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * The data used to update TestFolders.
+     */
+    data: XOR<TestFolderUpdateManyMutationInput, TestFolderUncheckedUpdateManyInput>
+    /**
+     * Filter which TestFolders to update
+     */
+    where?: TestFolderWhereInput
+    /**
+     * Limit how many TestFolders to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TestFolder upsert
+   */
+  export type TestFolderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TestFolder to update in case it exists.
+     */
+    where: TestFolderWhereUniqueInput
+    /**
+     * In case the TestFolder found by the `where` argument doesn't exist, create a new TestFolder with this data.
+     */
+    create: XOR<TestFolderCreateInput, TestFolderUncheckedCreateInput>
+    /**
+     * In case the TestFolder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TestFolderUpdateInput, TestFolderUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder delete
+   */
+  export type TestFolderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    /**
+     * Filter which TestFolder to delete.
+     */
+    where: TestFolderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * TestFolder deleteMany
+   */
+  export type TestFolderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TestFolders to delete
+     */
+    where?: TestFolderWhereInput
+    /**
+     * Limit how many TestFolders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TestFolder.parent
+   */
+  export type TestFolder$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    where?: TestFolderWhereInput
+  }
+
+  /**
+   * TestFolder.children
+   */
+  export type TestFolder$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
+    where?: TestFolderWhereInput
+    orderBy?: TestFolderOrderByWithRelationInput | TestFolderOrderByWithRelationInput[]
+    cursor?: TestFolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TestFolderScalarFieldEnum | TestFolderScalarFieldEnum[]
+  }
+
+  /**
+   * TestFolder.tests
+   */
+  export type TestFolder$testsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Test
+     */
+    select?: TestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Test
+     */
+    omit?: TestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestInclude<ExtArgs> | null
+    where?: TestWhereInput
+    orderBy?: TestOrderByWithRelationInput | TestOrderByWithRelationInput[]
+    cursor?: TestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TestScalarFieldEnum | TestScalarFieldEnum[]
+  }
+
+  /**
+   * TestFolder without action
+   */
+  export type TestFolderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TestFolder
+     */
+    select?: TestFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TestFolder
+     */
+    omit?: TestFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TestFolderInclude<ExtArgs> | null
   }
 
 
@@ -52086,11 +53465,24 @@ export namespace Prisma {
     isPublished: 'isPublished',
     notifiedAt: 'notifiedAt',
     isLocked: 'isLocked',
+    folderId: 'folderId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type TestScalarFieldEnum = (typeof TestScalarFieldEnum)[keyof typeof TestScalarFieldEnum]
+
+
+  export const TestFolderScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    parentId: 'parentId',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TestFolderScalarFieldEnum = (typeof TestFolderScalarFieldEnum)[keyof typeof TestFolderScalarFieldEnum]
 
 
   export const TestQuestionScalarFieldEnum: {
@@ -54506,10 +55898,12 @@ export namespace Prisma {
     isPublished?: BoolFilter<"Test"> | boolean
     notifiedAt?: DateTimeNullableFilter<"Test"> | Date | string | null
     isLocked?: BoolFilter<"Test"> | boolean
+    folderId?: IntNullableFilter<"Test"> | number | null
     createdAt?: DateTimeFilter<"Test"> | Date | string
     updatedAt?: DateTimeFilter<"Test"> | Date | string
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     courseType?: XOR<CourseTypeNullableScalarRelationFilter, CourseTypeWhereInput> | null
+    folder?: XOR<TestFolderNullableScalarRelationFilter, TestFolderWhereInput> | null
     questions?: TestQuestionListRelationFilter
     attempts?: TestAttemptListRelationFilter
     images?: TestImageListRelationFilter
@@ -54529,10 +55923,12 @@ export namespace Prisma {
     isPublished?: SortOrder
     notifiedAt?: SortOrderInput | SortOrder
     isLocked?: SortOrder
+    folderId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     course?: CourseOrderByWithRelationInput
     courseType?: CourseTypeOrderByWithRelationInput
+    folder?: TestFolderOrderByWithRelationInput
     questions?: TestQuestionOrderByRelationAggregateInput
     attempts?: TestAttemptOrderByRelationAggregateInput
     images?: TestImageOrderByRelationAggregateInput
@@ -54555,10 +55951,12 @@ export namespace Prisma {
     isPublished?: BoolFilter<"Test"> | boolean
     notifiedAt?: DateTimeNullableFilter<"Test"> | Date | string | null
     isLocked?: BoolFilter<"Test"> | boolean
+    folderId?: IntNullableFilter<"Test"> | number | null
     createdAt?: DateTimeFilter<"Test"> | Date | string
     updatedAt?: DateTimeFilter<"Test"> | Date | string
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     courseType?: XOR<CourseTypeNullableScalarRelationFilter, CourseTypeWhereInput> | null
+    folder?: XOR<TestFolderNullableScalarRelationFilter, TestFolderWhereInput> | null
     questions?: TestQuestionListRelationFilter
     attempts?: TestAttemptListRelationFilter
     images?: TestImageListRelationFilter
@@ -54578,6 +55976,7 @@ export namespace Prisma {
     isPublished?: SortOrder
     notifiedAt?: SortOrderInput | SortOrder
     isLocked?: SortOrder
+    folderId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TestCountOrderByAggregateInput
@@ -54604,8 +56003,78 @@ export namespace Prisma {
     isPublished?: BoolWithAggregatesFilter<"Test"> | boolean
     notifiedAt?: DateTimeNullableWithAggregatesFilter<"Test"> | Date | string | null
     isLocked?: BoolWithAggregatesFilter<"Test"> | boolean
+    folderId?: IntNullableWithAggregatesFilter<"Test"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Test"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Test"> | Date | string
+  }
+
+  export type TestFolderWhereInput = {
+    AND?: TestFolderWhereInput | TestFolderWhereInput[]
+    OR?: TestFolderWhereInput[]
+    NOT?: TestFolderWhereInput | TestFolderWhereInput[]
+    id?: IntFilter<"TestFolder"> | number
+    name?: StringFilter<"TestFolder"> | string
+    parentId?: IntNullableFilter<"TestFolder"> | number | null
+    sortOrder?: IntFilter<"TestFolder"> | number
+    createdAt?: DateTimeFilter<"TestFolder"> | Date | string
+    updatedAt?: DateTimeFilter<"TestFolder"> | Date | string
+    parent?: XOR<TestFolderNullableScalarRelationFilter, TestFolderWhereInput> | null
+    children?: TestFolderListRelationFilter
+    tests?: TestListRelationFilter
+  }
+
+  export type TestFolderOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    parent?: TestFolderOrderByWithRelationInput
+    children?: TestFolderOrderByRelationAggregateInput
+    tests?: TestOrderByRelationAggregateInput
+  }
+
+  export type TestFolderWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    parentId_name?: TestFolderParentIdNameCompoundUniqueInput
+    AND?: TestFolderWhereInput | TestFolderWhereInput[]
+    OR?: TestFolderWhereInput[]
+    NOT?: TestFolderWhereInput | TestFolderWhereInput[]
+    name?: StringFilter<"TestFolder"> | string
+    parentId?: IntNullableFilter<"TestFolder"> | number | null
+    sortOrder?: IntFilter<"TestFolder"> | number
+    createdAt?: DateTimeFilter<"TestFolder"> | Date | string
+    updatedAt?: DateTimeFilter<"TestFolder"> | Date | string
+    parent?: XOR<TestFolderNullableScalarRelationFilter, TestFolderWhereInput> | null
+    children?: TestFolderListRelationFilter
+    tests?: TestListRelationFilter
+  }, "id" | "parentId_name">
+
+  export type TestFolderOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TestFolderCountOrderByAggregateInput
+    _avg?: TestFolderAvgOrderByAggregateInput
+    _max?: TestFolderMaxOrderByAggregateInput
+    _min?: TestFolderMinOrderByAggregateInput
+    _sum?: TestFolderSumOrderByAggregateInput
+  }
+
+  export type TestFolderScalarWhereWithAggregatesInput = {
+    AND?: TestFolderScalarWhereWithAggregatesInput | TestFolderScalarWhereWithAggregatesInput[]
+    OR?: TestFolderScalarWhereWithAggregatesInput[]
+    NOT?: TestFolderScalarWhereWithAggregatesInput | TestFolderScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"TestFolder"> | number
+    name?: StringWithAggregatesFilter<"TestFolder"> | string
+    parentId?: IntNullableWithAggregatesFilter<"TestFolder"> | number | null
+    sortOrder?: IntWithAggregatesFilter<"TestFolder"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"TestFolder"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TestFolder"> | Date | string
   }
 
   export type TestQuestionWhereInput = {
@@ -57626,6 +59095,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     course: CourseCreateNestedOneWithoutTestsInput
     courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     questions?: TestQuestionCreateNestedManyWithoutTestInput
     attempts?: TestAttemptCreateNestedManyWithoutTestInput
     images?: TestImageCreateNestedManyWithoutTestInput
@@ -57645,6 +59115,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
@@ -57667,6 +59138,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: CourseUpdateOneRequiredWithoutTestsNestedInput
     courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     questions?: TestQuestionUpdateManyWithoutTestNestedInput
     attempts?: TestAttemptUpdateManyWithoutTestNestedInput
     images?: TestImageUpdateManyWithoutTestNestedInput
@@ -57686,6 +59158,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
@@ -57707,6 +59180,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -57740,6 +59214,74 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TestFolderCreateInput = {
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: TestFolderCreateNestedOneWithoutChildrenInput
+    children?: TestFolderCreateNestedManyWithoutParentInput
+    tests?: TestCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderUncheckedCreateInput = {
+    id?: number
+    name: string
+    parentId?: number | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TestFolderUncheckedCreateNestedManyWithoutParentInput
+    tests?: TestUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: TestFolderUpdateOneWithoutChildrenNestedInput
+    children?: TestFolderUpdateManyWithoutParentNestedInput
+    tests?: TestUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TestFolderUncheckedUpdateManyWithoutParentNestedInput
+    tests?: TestUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderCreateManyInput = {
+    id?: number
+    name: string
+    parentId?: number | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TestFolderUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TestFolderUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60583,6 +62125,11 @@ export namespace Prisma {
     not?: NestedEnumTestTypeFilter<$PrismaModel> | $Enums.TestType
   }
 
+  export type TestFolderNullableScalarRelationFilter = {
+    is?: TestFolderWhereInput | null
+    isNot?: TestFolderWhereInput | null
+  }
+
   export type TestQuestionListRelationFilter = {
     every?: TestQuestionWhereInput
     some?: TestQuestionWhereInput
@@ -60617,6 +62164,7 @@ export namespace Prisma {
     isPublished?: SortOrder
     notifiedAt?: SortOrder
     isLocked?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60629,6 +62177,7 @@ export namespace Prisma {
     durationMinutes?: SortOrder
     marksCorrect?: SortOrder
     marksIncorrect?: SortOrder
+    folderId?: SortOrder
   }
 
   export type TestMaxOrderByAggregateInput = {
@@ -60645,6 +62194,7 @@ export namespace Prisma {
     isPublished?: SortOrder
     notifiedAt?: SortOrder
     isLocked?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60663,6 +62213,7 @@ export namespace Prisma {
     isPublished?: SortOrder
     notifiedAt?: SortOrder
     isLocked?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60675,6 +62226,7 @@ export namespace Prisma {
     durationMinutes?: SortOrder
     marksCorrect?: SortOrder
     marksIncorrect?: SortOrder
+    folderId?: SortOrder
   }
 
   export type EnumTestTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -60685,6 +62237,60 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTestTypeFilter<$PrismaModel>
     _max?: NestedEnumTestTypeFilter<$PrismaModel>
+  }
+
+  export type TestFolderListRelationFilter = {
+    every?: TestFolderWhereInput
+    some?: TestFolderWhereInput
+    none?: TestFolderWhereInput
+  }
+
+  export type TestFolderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TestFolderParentIdNameCompoundUniqueInput = {
+    parentId: number
+    name: string
+  }
+
+  export type TestFolderCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TestFolderAvgOrderByAggregateInput = {
+    id?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type TestFolderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TestFolderMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TestFolderSumOrderByAggregateInput = {
+    id?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
   }
 
   export type TestScalarRelationFilter = {
@@ -64392,6 +65998,12 @@ export namespace Prisma {
     connect?: CourseTypeWhereUniqueInput
   }
 
+  export type TestFolderCreateNestedOneWithoutTestsInput = {
+    create?: XOR<TestFolderCreateWithoutTestsInput, TestFolderUncheckedCreateWithoutTestsInput>
+    connectOrCreate?: TestFolderCreateOrConnectWithoutTestsInput
+    connect?: TestFolderWhereUniqueInput
+  }
+
   export type TestQuestionCreateNestedManyWithoutTestInput = {
     create?: XOR<TestQuestionCreateWithoutTestInput, TestQuestionUncheckedCreateWithoutTestInput> | TestQuestionCreateWithoutTestInput[] | TestQuestionUncheckedCreateWithoutTestInput[]
     connectOrCreate?: TestQuestionCreateOrConnectWithoutTestInput | TestQuestionCreateOrConnectWithoutTestInput[]
@@ -64454,6 +66066,16 @@ export namespace Prisma {
     delete?: CourseTypeWhereInput | boolean
     connect?: CourseTypeWhereUniqueInput
     update?: XOR<XOR<CourseTypeUpdateToOneWithWhereWithoutTestsInput, CourseTypeUpdateWithoutTestsInput>, CourseTypeUncheckedUpdateWithoutTestsInput>
+  }
+
+  export type TestFolderUpdateOneWithoutTestsNestedInput = {
+    create?: XOR<TestFolderCreateWithoutTestsInput, TestFolderUncheckedCreateWithoutTestsInput>
+    connectOrCreate?: TestFolderCreateOrConnectWithoutTestsInput
+    upsert?: TestFolderUpsertWithoutTestsInput
+    disconnect?: TestFolderWhereInput | boolean
+    delete?: TestFolderWhereInput | boolean
+    connect?: TestFolderWhereUniqueInput
+    update?: XOR<XOR<TestFolderUpdateToOneWithWhereWithoutTestsInput, TestFolderUpdateWithoutTestsInput>, TestFolderUncheckedUpdateWithoutTestsInput>
   }
 
   export type TestQuestionUpdateManyWithoutTestNestedInput = {
@@ -64538,6 +66160,106 @@ export namespace Prisma {
     update?: TestImageUpdateWithWhereUniqueWithoutTestInput | TestImageUpdateWithWhereUniqueWithoutTestInput[]
     updateMany?: TestImageUpdateManyWithWhereWithoutTestInput | TestImageUpdateManyWithWhereWithoutTestInput[]
     deleteMany?: TestImageScalarWhereInput | TestImageScalarWhereInput[]
+  }
+
+  export type TestFolderCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<TestFolderCreateWithoutChildrenInput, TestFolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: TestFolderCreateOrConnectWithoutChildrenInput
+    connect?: TestFolderWhereUniqueInput
+  }
+
+  export type TestFolderCreateNestedManyWithoutParentInput = {
+    create?: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput> | TestFolderCreateWithoutParentInput[] | TestFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TestFolderCreateOrConnectWithoutParentInput | TestFolderCreateOrConnectWithoutParentInput[]
+    createMany?: TestFolderCreateManyParentInputEnvelope
+    connect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+  }
+
+  export type TestCreateNestedManyWithoutFolderInput = {
+    create?: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput> | TestCreateWithoutFolderInput[] | TestUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: TestCreateOrConnectWithoutFolderInput | TestCreateOrConnectWithoutFolderInput[]
+    createMany?: TestCreateManyFolderInputEnvelope
+    connect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+  }
+
+  export type TestFolderUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput> | TestFolderCreateWithoutParentInput[] | TestFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TestFolderCreateOrConnectWithoutParentInput | TestFolderCreateOrConnectWithoutParentInput[]
+    createMany?: TestFolderCreateManyParentInputEnvelope
+    connect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+  }
+
+  export type TestUncheckedCreateNestedManyWithoutFolderInput = {
+    create?: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput> | TestCreateWithoutFolderInput[] | TestUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: TestCreateOrConnectWithoutFolderInput | TestCreateOrConnectWithoutFolderInput[]
+    createMany?: TestCreateManyFolderInputEnvelope
+    connect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+  }
+
+  export type TestFolderUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<TestFolderCreateWithoutChildrenInput, TestFolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: TestFolderCreateOrConnectWithoutChildrenInput
+    upsert?: TestFolderUpsertWithoutChildrenInput
+    disconnect?: TestFolderWhereInput | boolean
+    delete?: TestFolderWhereInput | boolean
+    connect?: TestFolderWhereUniqueInput
+    update?: XOR<XOR<TestFolderUpdateToOneWithWhereWithoutChildrenInput, TestFolderUpdateWithoutChildrenInput>, TestFolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type TestFolderUpdateManyWithoutParentNestedInput = {
+    create?: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput> | TestFolderCreateWithoutParentInput[] | TestFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TestFolderCreateOrConnectWithoutParentInput | TestFolderCreateOrConnectWithoutParentInput[]
+    upsert?: TestFolderUpsertWithWhereUniqueWithoutParentInput | TestFolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: TestFolderCreateManyParentInputEnvelope
+    set?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    disconnect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    delete?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    connect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    update?: TestFolderUpdateWithWhereUniqueWithoutParentInput | TestFolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: TestFolderUpdateManyWithWhereWithoutParentInput | TestFolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: TestFolderScalarWhereInput | TestFolderScalarWhereInput[]
+  }
+
+  export type TestUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput> | TestCreateWithoutFolderInput[] | TestUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: TestCreateOrConnectWithoutFolderInput | TestCreateOrConnectWithoutFolderInput[]
+    upsert?: TestUpsertWithWhereUniqueWithoutFolderInput | TestUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: TestCreateManyFolderInputEnvelope
+    set?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    disconnect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    delete?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    connect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    update?: TestUpdateWithWhereUniqueWithoutFolderInput | TestUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: TestUpdateManyWithWhereWithoutFolderInput | TestUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: TestScalarWhereInput | TestScalarWhereInput[]
+  }
+
+  export type TestFolderUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput> | TestFolderCreateWithoutParentInput[] | TestFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TestFolderCreateOrConnectWithoutParentInput | TestFolderCreateOrConnectWithoutParentInput[]
+    upsert?: TestFolderUpsertWithWhereUniqueWithoutParentInput | TestFolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: TestFolderCreateManyParentInputEnvelope
+    set?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    disconnect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    delete?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    connect?: TestFolderWhereUniqueInput | TestFolderWhereUniqueInput[]
+    update?: TestFolderUpdateWithWhereUniqueWithoutParentInput | TestFolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: TestFolderUpdateManyWithWhereWithoutParentInput | TestFolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: TestFolderScalarWhereInput | TestFolderScalarWhereInput[]
+  }
+
+  export type TestUncheckedUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput> | TestCreateWithoutFolderInput[] | TestUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: TestCreateOrConnectWithoutFolderInput | TestCreateOrConnectWithoutFolderInput[]
+    upsert?: TestUpsertWithWhereUniqueWithoutFolderInput | TestUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: TestCreateManyFolderInputEnvelope
+    set?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    disconnect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    delete?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    connect?: TestWhereUniqueInput | TestWhereUniqueInput[]
+    update?: TestUpdateWithWhereUniqueWithoutFolderInput | TestUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: TestUpdateManyWithWhereWithoutFolderInput | TestUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: TestScalarWhereInput | TestScalarWhereInput[]
   }
 
   export type TestCreateNestedOneWithoutQuestionsInput = {
@@ -67536,6 +69258,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     questions?: TestQuestionCreateNestedManyWithoutTestInput
     attempts?: TestAttemptCreateNestedManyWithoutTestInput
     images?: TestImageCreateNestedManyWithoutTestInput
@@ -67554,6 +69277,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
@@ -67893,6 +69617,7 @@ export namespace Prisma {
     isPublished?: BoolFilter<"Test"> | boolean
     notifiedAt?: DateTimeNullableFilter<"Test"> | Date | string | null
     isLocked?: BoolFilter<"Test"> | boolean
+    folderId?: IntNullableFilter<"Test"> | number | null
     createdAt?: DateTimeFilter<"Test"> | Date | string
     updatedAt?: DateTimeFilter<"Test"> | Date | string
   }
@@ -68099,6 +69824,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     course: CourseCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     questions?: TestQuestionCreateNestedManyWithoutTestInput
     attempts?: TestAttemptCreateNestedManyWithoutTestInput
     images?: TestImageCreateNestedManyWithoutTestInput
@@ -68117,6 +69843,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
@@ -72492,6 +74219,30 @@ export namespace Prisma {
     create: XOR<CourseTypeCreateWithoutTestsInput, CourseTypeUncheckedCreateWithoutTestsInput>
   }
 
+  export type TestFolderCreateWithoutTestsInput = {
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: TestFolderCreateNestedOneWithoutChildrenInput
+    children?: TestFolderCreateNestedManyWithoutParentInput
+  }
+
+  export type TestFolderUncheckedCreateWithoutTestsInput = {
+    id?: number
+    name: string
+    parentId?: number | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TestFolderUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type TestFolderCreateOrConnectWithoutTestsInput = {
+    where: TestFolderWhereUniqueInput
+    create: XOR<TestFolderCreateWithoutTestsInput, TestFolderUncheckedCreateWithoutTestsInput>
+  }
+
   export type TestQuestionCreateWithoutTestInput = {
     questionOrder: number
     questionText?: string | null
@@ -72701,6 +74452,36 @@ export namespace Prisma {
     rapidRecalls?: RapidRecallUncheckedUpdateManyWithoutCourseTypeNestedInput
   }
 
+  export type TestFolderUpsertWithoutTestsInput = {
+    update: XOR<TestFolderUpdateWithoutTestsInput, TestFolderUncheckedUpdateWithoutTestsInput>
+    create: XOR<TestFolderCreateWithoutTestsInput, TestFolderUncheckedCreateWithoutTestsInput>
+    where?: TestFolderWhereInput
+  }
+
+  export type TestFolderUpdateToOneWithWhereWithoutTestsInput = {
+    where?: TestFolderWhereInput
+    data: XOR<TestFolderUpdateWithoutTestsInput, TestFolderUncheckedUpdateWithoutTestsInput>
+  }
+
+  export type TestFolderUpdateWithoutTestsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: TestFolderUpdateOneWithoutChildrenNestedInput
+    children?: TestFolderUpdateManyWithoutParentNestedInput
+  }
+
+  export type TestFolderUncheckedUpdateWithoutTestsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TestFolderUncheckedUpdateManyWithoutParentNestedInput
+  }
+
   export type TestQuestionUpsertWithWhereUniqueWithoutTestInput = {
     where: TestQuestionWhereUniqueInput
     update: XOR<TestQuestionUpdateWithoutTestInput, TestQuestionUncheckedUpdateWithoutTestInput>
@@ -72790,6 +74571,184 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TestImage"> | Date | string
   }
 
+  export type TestFolderCreateWithoutChildrenInput = {
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: TestFolderCreateNestedOneWithoutChildrenInput
+    tests?: TestCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderUncheckedCreateWithoutChildrenInput = {
+    id?: number
+    name: string
+    parentId?: number | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tests?: TestUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderCreateOrConnectWithoutChildrenInput = {
+    where: TestFolderWhereUniqueInput
+    create: XOR<TestFolderCreateWithoutChildrenInput, TestFolderUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type TestFolderCreateWithoutParentInput = {
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TestFolderCreateNestedManyWithoutParentInput
+    tests?: TestCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderUncheckedCreateWithoutParentInput = {
+    id?: number
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TestFolderUncheckedCreateNestedManyWithoutParentInput
+    tests?: TestUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type TestFolderCreateOrConnectWithoutParentInput = {
+    where: TestFolderWhereUniqueInput
+    create: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type TestFolderCreateManyParentInputEnvelope = {
+    data: TestFolderCreateManyParentInput | TestFolderCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TestCreateWithoutFolderInput = {
+    name: string
+    instructions?: string | null
+    type?: $Enums.TestType
+    totalQuestions: number
+    durationMinutes: number
+    marksCorrect?: number
+    marksIncorrect?: number
+    isPublished?: boolean
+    notifiedAt?: Date | string | null
+    isLocked?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    course: CourseCreateNestedOneWithoutTestsInput
+    courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    questions?: TestQuestionCreateNestedManyWithoutTestInput
+    attempts?: TestAttemptCreateNestedManyWithoutTestInput
+    images?: TestImageCreateNestedManyWithoutTestInput
+  }
+
+  export type TestUncheckedCreateWithoutFolderInput = {
+    id?: number
+    courseId: number
+    courseTypeId?: number | null
+    name: string
+    instructions?: string | null
+    type?: $Enums.TestType
+    totalQuestions: number
+    durationMinutes: number
+    marksCorrect?: number
+    marksIncorrect?: number
+    isPublished?: boolean
+    notifiedAt?: Date | string | null
+    isLocked?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
+    attempts?: TestAttemptUncheckedCreateNestedManyWithoutTestInput
+    images?: TestImageUncheckedCreateNestedManyWithoutTestInput
+  }
+
+  export type TestCreateOrConnectWithoutFolderInput = {
+    where: TestWhereUniqueInput
+    create: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput>
+  }
+
+  export type TestCreateManyFolderInputEnvelope = {
+    data: TestCreateManyFolderInput | TestCreateManyFolderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TestFolderUpsertWithoutChildrenInput = {
+    update: XOR<TestFolderUpdateWithoutChildrenInput, TestFolderUncheckedUpdateWithoutChildrenInput>
+    create: XOR<TestFolderCreateWithoutChildrenInput, TestFolderUncheckedCreateWithoutChildrenInput>
+    where?: TestFolderWhereInput
+  }
+
+  export type TestFolderUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: TestFolderWhereInput
+    data: XOR<TestFolderUpdateWithoutChildrenInput, TestFolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type TestFolderUpdateWithoutChildrenInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: TestFolderUpdateOneWithoutChildrenNestedInput
+    tests?: TestUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderUncheckedUpdateWithoutChildrenInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tests?: TestUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderUpsertWithWhereUniqueWithoutParentInput = {
+    where: TestFolderWhereUniqueInput
+    update: XOR<TestFolderUpdateWithoutParentInput, TestFolderUncheckedUpdateWithoutParentInput>
+    create: XOR<TestFolderCreateWithoutParentInput, TestFolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type TestFolderUpdateWithWhereUniqueWithoutParentInput = {
+    where: TestFolderWhereUniqueInput
+    data: XOR<TestFolderUpdateWithoutParentInput, TestFolderUncheckedUpdateWithoutParentInput>
+  }
+
+  export type TestFolderUpdateManyWithWhereWithoutParentInput = {
+    where: TestFolderScalarWhereInput
+    data: XOR<TestFolderUpdateManyMutationInput, TestFolderUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type TestFolderScalarWhereInput = {
+    AND?: TestFolderScalarWhereInput | TestFolderScalarWhereInput[]
+    OR?: TestFolderScalarWhereInput[]
+    NOT?: TestFolderScalarWhereInput | TestFolderScalarWhereInput[]
+    id?: IntFilter<"TestFolder"> | number
+    name?: StringFilter<"TestFolder"> | string
+    parentId?: IntNullableFilter<"TestFolder"> | number | null
+    sortOrder?: IntFilter<"TestFolder"> | number
+    createdAt?: DateTimeFilter<"TestFolder"> | Date | string
+    updatedAt?: DateTimeFilter<"TestFolder"> | Date | string
+  }
+
+  export type TestUpsertWithWhereUniqueWithoutFolderInput = {
+    where: TestWhereUniqueInput
+    update: XOR<TestUpdateWithoutFolderInput, TestUncheckedUpdateWithoutFolderInput>
+    create: XOR<TestCreateWithoutFolderInput, TestUncheckedCreateWithoutFolderInput>
+  }
+
+  export type TestUpdateWithWhereUniqueWithoutFolderInput = {
+    where: TestWhereUniqueInput
+    data: XOR<TestUpdateWithoutFolderInput, TestUncheckedUpdateWithoutFolderInput>
+  }
+
+  export type TestUpdateManyWithWhereWithoutFolderInput = {
+    where: TestScalarWhereInput
+    data: XOR<TestUpdateManyMutationInput, TestUncheckedUpdateManyWithoutFolderInput>
+  }
+
   export type TestCreateWithoutQuestionsInput = {
     name: string
     instructions?: string | null
@@ -72805,6 +74764,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     course: CourseCreateNestedOneWithoutTestsInput
     courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     attempts?: TestAttemptCreateNestedManyWithoutTestInput
     images?: TestImageCreateNestedManyWithoutTestInput
   }
@@ -72823,6 +74783,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     attempts?: TestAttemptUncheckedCreateNestedManyWithoutTestInput
@@ -72886,6 +74847,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: CourseUpdateOneRequiredWithoutTestsNestedInput
     courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     attempts?: TestAttemptUpdateManyWithoutTestNestedInput
     images?: TestImageUpdateManyWithoutTestNestedInput
   }
@@ -72904,6 +74866,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     attempts?: TestAttemptUncheckedUpdateManyWithoutTestNestedInput
@@ -72953,6 +74916,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     course: CourseCreateNestedOneWithoutTestsInput
     courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     questions?: TestQuestionCreateNestedManyWithoutTestInput
     attempts?: TestAttemptCreateNestedManyWithoutTestInput
   }
@@ -72971,6 +74935,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
@@ -73008,6 +74973,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: CourseUpdateOneRequiredWithoutTestsNestedInput
     courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     questions?: TestQuestionUpdateManyWithoutTestNestedInput
     attempts?: TestAttemptUpdateManyWithoutTestNestedInput
   }
@@ -73026,6 +74992,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
@@ -73117,6 +75084,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     course: CourseCreateNestedOneWithoutTestsInput
     courseType?: CourseTypeCreateNestedOneWithoutTestsInput
+    folder?: TestFolderCreateNestedOneWithoutTestsInput
     questions?: TestQuestionCreateNestedManyWithoutTestInput
     images?: TestImageCreateNestedManyWithoutTestInput
   }
@@ -73135,6 +75103,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     questions?: TestQuestionUncheckedCreateNestedManyWithoutTestInput
@@ -73274,6 +75243,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: CourseUpdateOneRequiredWithoutTestsNestedInput
     courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     questions?: TestQuestionUpdateManyWithoutTestNestedInput
     images?: TestImageUpdateManyWithoutTestNestedInput
   }
@@ -73292,6 +75262,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
@@ -76455,6 +78426,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -76771,6 +78743,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     questions?: TestQuestionUpdateManyWithoutTestNestedInput
     attempts?: TestAttemptUpdateManyWithoutTestNestedInput
     images?: TestImageUpdateManyWithoutTestNestedInput
@@ -76789,6 +78762,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
@@ -76809,6 +78783,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -76935,6 +78910,7 @@ export namespace Prisma {
     isPublished?: boolean
     notifiedAt?: Date | string | null
     isLocked?: boolean
+    folderId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -77085,6 +79061,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: CourseUpdateOneRequiredWithoutTestsNestedInput
+    folder?: TestFolderUpdateOneWithoutTestsNestedInput
     questions?: TestQuestionUpdateManyWithoutTestNestedInput
     attempts?: TestAttemptUpdateManyWithoutTestNestedInput
     images?: TestImageUpdateManyWithoutTestNestedInput
@@ -77103,6 +79080,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
@@ -77123,6 +79101,7 @@ export namespace Prisma {
     isPublished?: BoolFieldUpdateOperationsInput | boolean
     notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isLocked?: BoolFieldUpdateOperationsInput | boolean
+    folderId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -78034,6 +80013,118 @@ export namespace Prisma {
     originalFilename?: StringFieldUpdateOperationsInput | string
     bytes?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TestFolderCreateManyParentInput = {
+    id?: number
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TestCreateManyFolderInput = {
+    id?: number
+    courseId: number
+    courseTypeId?: number | null
+    name: string
+    instructions?: string | null
+    type?: $Enums.TestType
+    totalQuestions: number
+    durationMinutes: number
+    marksCorrect?: number
+    marksIncorrect?: number
+    isPublished?: boolean
+    notifiedAt?: Date | string | null
+    isLocked?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TestFolderUpdateWithoutParentInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TestFolderUpdateManyWithoutParentNestedInput
+    tests?: TestUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderUncheckedUpdateWithoutParentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TestFolderUncheckedUpdateManyWithoutParentNestedInput
+    tests?: TestUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type TestFolderUncheckedUpdateManyWithoutParentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TestUpdateWithoutFolderInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTestTypeFieldUpdateOperationsInput | $Enums.TestType
+    totalQuestions?: IntFieldUpdateOperationsInput | number
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    marksCorrect?: FloatFieldUpdateOperationsInput | number
+    marksIncorrect?: FloatFieldUpdateOperationsInput | number
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isLocked?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    course?: CourseUpdateOneRequiredWithoutTestsNestedInput
+    courseType?: CourseTypeUpdateOneWithoutTestsNestedInput
+    questions?: TestQuestionUpdateManyWithoutTestNestedInput
+    attempts?: TestAttemptUpdateManyWithoutTestNestedInput
+    images?: TestImageUpdateManyWithoutTestNestedInput
+  }
+
+  export type TestUncheckedUpdateWithoutFolderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    courseTypeId?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTestTypeFieldUpdateOperationsInput | $Enums.TestType
+    totalQuestions?: IntFieldUpdateOperationsInput | number
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    marksCorrect?: FloatFieldUpdateOperationsInput | number
+    marksIncorrect?: FloatFieldUpdateOperationsInput | number
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isLocked?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    questions?: TestQuestionUncheckedUpdateManyWithoutTestNestedInput
+    attempts?: TestAttemptUncheckedUpdateManyWithoutTestNestedInput
+    images?: TestImageUncheckedUpdateManyWithoutTestNestedInput
+  }
+
+  export type TestUncheckedUpdateManyWithoutFolderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    courseTypeId?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTestTypeFieldUpdateOperationsInput | $Enums.TestType
+    totalQuestions?: IntFieldUpdateOperationsInput | number
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    marksCorrect?: FloatFieldUpdateOperationsInput | number
+    marksIncorrect?: FloatFieldUpdateOperationsInput | number
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    notifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isLocked?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TestAttemptAnswerCreateManyTestQuestionInput = {

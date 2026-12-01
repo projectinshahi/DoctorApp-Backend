@@ -10,6 +10,9 @@ const {
   updateTest, getTestLeaderboard, listInProgressAttempts,
   createTestQuestion, updateTestQuestion, deleteTestQuestion,
 } = require('../controllers/test.controller');
+const {
+  listFolders, createFolder, updateFolder, reorderFolders, deleteFolder,
+} = require('../controllers/testFolder.controller');
 const authenticateAdmin = require('../middleware/authenticateAdmin');
 
 // A 200-question paper is a few hundred KB. The cap stops a wrong file (a
@@ -27,6 +30,13 @@ const csvUpload = multer({
 // Live invigilation: who is sitting an exam right now, across every test.
 // Declared before /tests/:testId so it is not swallowed by that parameter.
 router.get('/test-attempts/in-progress', authenticateAdmin, listInProgressAttempts);
+
+// Tests folder tree (navigation only; see testFolder.controller).
+router.get('/test-folders', authenticateAdmin, listFolders);
+router.post('/test-folders', authenticateAdmin, createFolder);
+router.post('/test-folders/reorder', authenticateAdmin, reorderFolders);
+router.patch('/test-folders/:folderId', authenticateAdmin, updateFolder);
+router.delete('/test-folders/:folderId', authenticateAdmin, deleteFolder);
 
 router.get('/tests', authenticateAdmin, listTests);
 router.post('/courses/:courseId/tests', authenticateAdmin, createTest);
