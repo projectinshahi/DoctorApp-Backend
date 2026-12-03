@@ -200,7 +200,18 @@ async function updateChapter(req, res) {
 }
 
 // DELETE /api/course-types/:courseTypeId/chapters/:chapterId
-// Cascades: deleting a chapter deletes all its lessons (schema: onDelete: Cascade).
+// Only an empty chapter can be deleted. lessons.chapterId is ON DELETE
+// RESTRICT (Lesson -> Chapter has no onDelete in the schema), so deleting a
+// chapter that still has lessons used to fail in the database and come back as
+// a bare 500. Cascading instead would silently take the lessons' videos, quiz
+// links, student progress, comments and Rapid Recall decks with it, so the
+// admin is told to delete the lessons first. A chapter is a QBank "topic" or a
+// Videos "subject" in the admin panel, and its lessons are QBank subjects or
+// videos, so the message names both.
+function lessonWord(n) {
+  return `${n} lesson${n === 1 ? '' : 's'}`;
+}
+
 async function deleteChapter(req, res) {
   try {
     const courseTypeId = Number(req.params.courseTypeId);
@@ -214,9 +225,25 @@ async function deleteChapter(req, res) {
       return res.status(404).json({ error: { message: 'Chapter not found' } });
     }
 
+    const lessonCount = await prisma.lesson.count({ where: { chapterId } });
+    if (lessonCount > 0) {
+      return res.status(409).json({
+        error: {
+          message: `"${existing.title}" still has ${lessonWord(lessonCount)} (QBank subjects or videos). Delete them first, then delete it.`,
+        },
+        lessonCount,
+      });
+    }
+
     await prisma.chapter.delete({ where: { id: chapterId } });
     return res.status(200).json({ message: 'Chapter deleted successfully', chapterId });
   } catch (error) {
+    // A lesson added between the count and the delete.
+    if (error && error.code === 'P2003') {
+      return res.status(409).json({
+        error: { message: 'This chapter still has lessons. Reload, delete them first, then try again.' },
+      });
+    }
     console.error('Delete chapter error:', error);
     return res.status(500).json({ error: { message: 'Something went wrong while deleting the chapter' } });
   }
