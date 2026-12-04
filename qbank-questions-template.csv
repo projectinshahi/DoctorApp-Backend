@@ -1,0 +1,2 @@
+question_text,question_image_url,difficulty,marks_correct,marks_incorrect,explanation,tags,status,option1,option1_image_url,option2,option2_image_url,option3,option3_image_url,option4,option4_image_url,option5,option5_image_url,option6,option6_image_url,correct_option,question_id
+Which leads show an inferior wall MI?,,medium,1,0,"II, III and aVF face the inferior wall.",cardiology,active,"II, III, aVF",,"V1-V4",,"I, aVL, V5, V6",,V7-V9,,,,,,1,

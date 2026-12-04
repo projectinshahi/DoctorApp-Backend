@@ -499,6 +499,21 @@ async function deleteCourse(req, res) {
       });
     }
 
+    // Exam types and chapters cascade with the course, but lessons do not
+    // (lessons.chapterId is ON DELETE RESTRICT), so a course with any lesson
+    // can't be deleted in one go. Say so instead of failing with a 500.
+    const lessonCount = await prisma.lesson.count({
+      where: { chapter: { OR: [{ courseId }, { courseType: { courseId } }] } },
+    });
+    if (lessonCount > 0) {
+      return res.status(409).json({
+        error: {
+          message: `This course still has ${lessonCount} lesson${lessonCount === 1 ? '' : 's'} (QBank subjects or videos). Delete them first, or unpublish the course to hide it.`,
+        },
+        lessonCount,
+      });
+    }
+
     await prisma.course.delete({ where: { id: courseId } });
 
     return res.status(200).json({
@@ -506,6 +521,13 @@ async function deleteCourse(req, res) {
       courseId,
     });
   } catch (error) {
+    // Something else still points at the course's content (e.g. a plan with
+    // subscriptions: subscriptions.planId is ON DELETE RESTRICT).
+    if (error && error.code === 'P2003') {
+      return res.status(409).json({
+        error: { message: 'This course still has content or subscriptions linked to it, so it cannot be deleted. Unpublish it instead.' },
+      });
+    }
     console.error('Delete course error:', error);
     return res.status(500).json({
       error: { message: 'Something went wrong while deleting the course' },
@@ -629,6 +651,18 @@ async function deleteCourseType(req, res) {
       });
     }
 
+    // Chapters cascade with the exam type, lessons do not (lessons.chapterId
+    // is ON DELETE RESTRICT). Refuse with a reason instead of a 500.
+    const lessonCount = await prisma.lesson.count({ where: { chapter: { courseTypeId } } });
+    if (lessonCount > 0) {
+      return res.status(409).json({
+        error: {
+          message: `"${existingCourseType.title}" still has ${lessonCount} lesson${lessonCount === 1 ? '' : 's'} (QBank subjects or videos). Delete them first, or set the exam type to draft to hide it.`,
+        },
+        lessonCount,
+      });
+    }
+
     await prisma.courseType.delete({ where: { id: courseTypeId } });
 
     return res.status(200).json({
@@ -636,6 +670,12 @@ async function deleteCourseType(req, res) {
       courseTypeId,
     });
   } catch (error) {
+    // A lesson added between the count and the delete.
+    if (error && error.code === 'P2003') {
+      return res.status(409).json({
+        error: { message: 'This exam type still has content linked to it. Reload, delete its lessons first, then try again.' },
+      });
+    }
     console.error('Delete course type error:', error);
     return res.status(500).json({
       error: { message: 'Something went wrong while deleting the course type' },
