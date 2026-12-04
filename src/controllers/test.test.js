@@ -1,7 +1,10 @@
 // CSV import validation. Run: node src/controllers/test.test.js
 const assert = require('assert');
 const { parseCsv } = require('../utils/csv');
-const { validateRows, questionProblems, sectionsOf } = require('./test.controller');
+const {
+  validateRows, questionProblems, sectionsOf,
+  imageUsageWhere, readQuestionBody, optionCountsOf,
+} = require('./test.controller');
 
 const TEST = { id: 1, totalQuestions: 2 };
 const HEAD = 'question_order,question_text,option_a,option_b,option_c,option_d,correct_option,explanation,subject,topic';
@@ -356,5 +359,34 @@ assert(csvNoF.errors.some((e) => e.field === 'correct_option' && e.severity !== 
 // And the hole is caught in the file too.
 const csvHole = run(`${SHEAD}\n1,Q,a,b,c,d,,f,F\n`);
 assert(csvHole.errors.some((e) => e.field === 'option_e'));
+
+// ── Options E/F everywhere A–D are ───────────────────────────────────────────
+
+// Deleting a test image is refused while any question shows it, including an
+// image that only appears as option E or F.
+const IMG = 'https://cdn.test/e.jpg';
+const usage = imageUsageWhere(7, IMG);
+assert.strictEqual(usage.testId, 7);
+const usedFields = usage.OR.map((cond) => Object.keys(cond)[0]);
+for (const field of ['questionImageUrl', 'optionAImageUrl', 'optionBImageUrl', 'optionCImageUrl',
+  'optionDImageUrl', 'optionEImageUrl', 'optionFImageUrl']) {
+  assert(usedFields.includes(field), `image-in-use check must cover ${field}`);
+}
+assert(usage.OR.every((cond) => Object.values(cond)[0] === IMG));
+
+// The question editor rejects a non-URL in E and F exactly as it does for A–D.
+const BASE_Q = { questionText: 'Q', optionA: 'a', optionB: 'b', optionC: 'c', optionD: 'd', correctOption: 'A' };
+for (const field of ['optionAImageUrl', 'optionEImageUrl', 'optionFImageUrl']) {
+  const bad = readQuestionBody({ ...BASE_Q, [field]: 'not a url' });
+  assert.strictEqual(bad.error, `${field} is not a valid URL: not a url`);
+  const good = readQuestionBody({ ...BASE_Q, [field]: ' https://cdn.test/x.jpg ' });
+  assert.strictEqual(good.error, undefined);
+  assert.strictEqual(good.question[field], 'https://cdn.test/x.jpg');
+}
+// An existing bad E/F value is caught on update too, not only a new one.
+assert(readQuestionBody({}, { ...BASE_Q, optionFImageUrl: 'f.jpg' }).error.includes('optionFImageUrl'));
+
+// Analytics counts answers on E and F instead of treating them as skips.
+assert.deepStrictEqual(optionCountsOf({ A: 2, E: 3, F: 1 }), { A: 2, B: 0, C: 0, D: 0, E: 3, F: 1 });
 
 console.log('test.test.js: all assertions passed');

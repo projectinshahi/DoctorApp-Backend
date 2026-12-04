@@ -14,6 +14,9 @@ const cloudinary = require('../config/cloudinary');
 const REQUIRED_OPTIONS = ['A', 'B', 'C', 'D'];
 const OPTIONAL_OPTIONS = ['E', 'F'];
 const VALID_OPTIONS = [...REQUIRED_OPTIONS, ...OPTIONAL_OPTIONS];
+// Every image column on a question (stem + options A–F), derived from the
+// letters so a new option cannot be added here and forgotten elsewhere.
+const QUESTION_IMAGE_FIELDS = ['questionImageUrl', ...VALID_OPTIONS.map((l) => `option${l}ImageUrl`)];
 const TEST_TYPES = ['GRAND_TEST'];
 // Only correct_option is unconditionally required now. Every other field can
 // be satisfied by text OR an image, which the row validator checks as a pair.
@@ -835,16 +838,15 @@ async function listTestImages(req, res) {
 }
 
 
+/** Prisma filter: questions on this test whose stem or any option (A–F) shows `url`. */
+function imageUsageWhere(testId, url) {
+  return { testId, OR: QUESTION_IMAGE_FIELDS.map((field) => ({ [field]: url })) };
+}
+
 /** Every question row on this test that points at a given URL. */
 function questionsUsingUrl(testId, url) {
   return prisma.testQuestion.findMany({
-    where: {
-      testId,
-      OR: [
-        { questionImageUrl: url }, { optionAImageUrl: url }, { optionBImageUrl: url },
-        { optionCImageUrl: url }, { optionDImageUrl: url },
-      ],
-    },
+    where: imageUsageWhere(testId, url),
     select: { questionOrder: true },
     orderBy: { questionOrder: 'asc' },
   });
@@ -986,6 +988,15 @@ async function listTestAttempts(req, res) {
 }
 
 
+/**
+ * Answers per letter for one question, A–F, zero-filled. E and F must count:
+ * leaving them out would report a student who picked E as having skipped.
+ */
+function optionCountsOf(counts) {
+  return Object.fromEntries(VALID_OPTIONS.map((l) => [l, counts[l] ?? 0]));
+}
+
+
 // GET /api/admin/tests/:testId/analytics
 //
 // Which questions the cohort actually got wrong. A paper where everyone missed
@@ -1054,7 +1065,8 @@ async function getTestAnalytics(req, res) {
       },
       questions: questions.map((q) => {
         const counts = byQuestion.get(q.id) ?? {};
-        const answered = ['A', 'B', 'C', 'D'].reduce((sum, k) => sum + (counts[k] ?? 0), 0);
+        const optionCounts = optionCountsOf(counts);
+        const answered = Object.values(optionCounts).reduce((sum, n) => sum + n, 0);
         const correct = counts[q.correctOption] ?? 0;
         return {
           testQuestionId: q.id,
@@ -1069,7 +1081,7 @@ async function getTestAnalytics(req, res) {
           // Out of everyone who sat the paper, so a question nobody dared
           // answer reads as hard rather than as a perfect score.
           correctPercent: participants === 0 ? 0 : Math.round((correct / participants) * 100),
-          optionCounts: { A: counts.A ?? 0, B: counts.B ?? 0, C: counts.C ?? 0, D: counts.D ?? 0 },
+          optionCounts,
         };
       }),
     });
@@ -1474,7 +1486,7 @@ function readQuestionBody(body, existing = {}) {
   const correct = body.correctOption !== undefined ? body.correctOption : existing.correctOption;
   q.correctOption = typeof correct === 'string' ? correct.toUpperCase() : correct;
 
-  for (const field of ['questionImageUrl', 'optionAImageUrl', 'optionBImageUrl', 'optionCImageUrl', 'optionDImageUrl']) {
+  for (const field of QUESTION_IMAGE_FIELDS) {
     if (q[field] && !/^https?:\/\/\S+$/i.test(q[field])) {
       return { error: `${field} is not a valid URL: ${q[field]}` };
     }
@@ -1685,4 +1697,5 @@ module.exports = {
   createTestQuestion, updateTestQuestion, deleteTestQuestion,
   // Exported for test.test.js — pure, no DB.
   validateRows, questionProblems, sectionsOf,
+  imageUsageWhere, readQuestionBody, optionCountsOf,
 };

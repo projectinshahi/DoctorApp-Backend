@@ -775,14 +775,35 @@ async function refreshAccessToken(req, res) {
       });
     }
 
-    // 2. Look up the session
+    // 2. Look up the session (with the user, for the blocked check and role)
     const session = await prisma.session.findUnique({
       where: { id: decoded.sessionId },
+      include: { user: true },
     });
 
     if (!session) {
       return res.status(401).json({
         error: { code: 'SESSION_NOT_FOUND', message: 'Session not found', status: 401 },
+      });
+    }
+
+    const user = session.user;
+    if (!user) {
+      return res.status(401).json({
+        error: { code: 'USER_NOT_FOUND', message: 'User not found', status: 401 },
+      });
+    }
+
+    // Checked before revokedAt, as in authenticateStudent: blocking also
+    // revokes the session, so testing the session first would tell a blocked
+    // student they were signed in on another device — the wrong reason.
+    if (user.status === 'blocked') {
+      return res.status(403).json({
+        error: {
+          code: 'ACCOUNT_BLOCKED',
+          message: 'Your account has been blocked. Please contact support.',
+          status: 403,
+        },
       });
     }
 
@@ -807,31 +828,47 @@ async function refreshAccessToken(req, res) {
       });
     }
 
-    // 5. Fetch user for role info
-    const user = await prisma.user.findUnique({ where: { id: session.userId } });
-    if (!user) {
-      return res.status(401).json({
-        error: { code: 'USER_NOT_FOUND', message: 'User not found', status: 401 },
-      });
-    }
-
-    // 6. Issue a new access token
+    // 5. Issue a new access token
     const newAccessToken = generateAccessToken({
       userId: user.id,
       role: user.role,
       sessionId: session.id,
     });
 
-    // 7. Rotate the refresh token too (recommended security practice)
+    // 6. Rotate the refresh token too (recommended security practice)
     const newRefreshToken = generateRefreshToken({
       userId: user.id,
       sessionId: session.id,
     });
 
-    await prisma.session.update({
-      where: { id: session.id },
+    // Atomic compare-and-swap: the swap only happens if the session still
+    // holds the token we were sent and is still active. Two concurrent
+    // requests with the same token can both pass the check in step 4; only
+    // one of them can win here. The loser is handled exactly like a reuse.
+    const rotated = await prisma.session.updateMany({
+      where: { id: session.id, refreshToken, revokedAt: null },
       data: { refreshToken: newRefreshToken },
     });
+
+    if (rotated.count === 0) {
+      // Lost the race. If the session was revoked in the meantime (logout,
+      // sign-in elsewhere, block) say so; otherwise the token was rotated out
+      // from under us — treat it as reuse, same as step 4.
+      const current = await prisma.session.findUnique({ where: { id: session.id } });
+      if (!current || current.revokedAt !== null) {
+        return res.status(401).json({
+          error: {
+            code: 'SESSION_ENDED',
+            message: 'You were signed out because your account was accessed on another device.',
+            status: 401,
+          },
+        });
+      }
+      await revokeSession(session.id);
+      return res.status(401).json({
+        error: { code: 'REFRESH_TOKEN_REUSED', message: 'Refresh token is no longer valid', status: 401 },
+      });
+    }
 
     res.status(200).json({
       accessToken: newAccessToken,

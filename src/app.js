@@ -31,7 +31,6 @@ const testRoutes = require('./routes/test.routes');
 const rapidRecallRoutes = require('./routes/rapidRecall.routes');
 const planRoutes = require('./routes/plan.routes');
 const subscriptionRoutes = require('./routes/subscription.routes');
-const subscribeRoutes = require('./routes/subscribe.routes');
 const questionBankRoutes = require('./routes/questionBank.route');
 const quizRoutes = require('./routes/quiz.routes');
 const path = require('path');
@@ -39,6 +38,9 @@ const path = require('path');
 
 
 const app = express();
+// Render puts one proxy in front of the app: trust it so req.ip is the
+// client's address (the auth rate limits key on it).
+app.set('trust proxy', 1);
 
 
 app.use(cors());
@@ -66,7 +68,6 @@ app.use('/api/admin', require('./routes/webUser.routes'));
 app.use('/api/admin', require('./routes/adminSubscription.routes'));
 app.use('/api', planRoutes);
 app.use('/api/users/me/subscription-status', subscriptionRoutes);
-app.use('/api/users/me/subscribe', subscribeRoutes);
 app.use('/api', questionBankRoutes);
 app.use('/api', quizRoutes);
 app.use('/api/uploads', require('./routes/upload.routes'));

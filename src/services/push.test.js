@@ -94,7 +94,7 @@ for (const [k, v] of Object.entries(joined.data)) {
 // ── new content in a course ──
 
 const contentCases = [
-  ['test (grand)', testPublishedPayload({ id: 9, name: 'DHA Grand Test 3', type: 'grand', courseId: 22, totalQuestions: 180, durationMinutes: 210, courseType: { title: 'DHA (Dubai) Exam' } }), 'new_test', 'New grand test · DHA (Dubai) Exam', '180 questions, 210 minutes. Tap to start when you are ready.'],
+  ['test (grand)', testPublishedPayload({ id: 9, name: 'DHA Grand Test 3', type: 'grand', courseId: 22, totalQuestions: 180, durationMinutes: 210, courseType: { title: 'DHA (Dubai) Exam' } }), 'new_test', 'New mock test · DHA (Dubai) Exam', '180 questions, 210 minutes. Tap to start when you are ready.'],
   ['test (mock)', testPublishedPayload({ id: 9, name: 'Mock 1', type: 'mock', courseId: 22, totalQuestions: 40, durationMinutes: 60 }), 'new_test', 'New mock test', '40 questions, 60 minutes. Tap to start when you are ready.'],
   ['rapid recall', rapidRecallPayload({ id: 4, title: 'Cardiology cards', courseId: 22 }), 'new_rapid_recall', 'New rapid recall', 'Cardiology cards'],
   ['quiz lesson', lessonPayload({ id: 77, title: 'Anatomy quiz', type: 'quiz', courseId: 22 }), 'new_quiz', 'New quiz', 'Anatomy quiz'],

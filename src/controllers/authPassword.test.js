@@ -56,6 +56,7 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 app.use('/api/auth', require('../routes/auth.routes'));
+const { resetRateLimits } = require('../middleware/rateLimit');
 
 const server = app.listen(0, async () => {
   const base = `http://localhost:${server.address().port}/api/auth`;
@@ -189,7 +190,10 @@ const server = app.listen(0, async () => {
     assert.strictEqual((await post('/reset-password', { email: 'gita@example.com', code: resetCode, password: 'other1234' })).body.error.code, 'OTP_EXPIRED');
     assert.strictEqual((await post('/login', { email: 'gita@example.com', password: 'newpass123', deviceId: 'D2' })).status, 200);
 
-    // Resetting an existing password: the old one stops working.
+    // Resetting an existing password: the old one stops working. This logs
+    // asha in a 5th and 6th time, past the 5-per-email login limit, so clear
+    // the counters first (the limit itself is checked at the end).
+    await resetRateLimits();
     users[0].emailOtpSentAt = new Date(Date.now() - 61 * 1000);
     await post('/forgot-password', { email: 'asha@example.com' });
     assert.strictEqual((await post('/reset-password', { email: 'asha@example.com', code: lastCode, password: 'changed123' })).status, 200);
@@ -201,6 +205,23 @@ const server = app.listen(0, async () => {
     const off = await post('/login', { email: 'asha@example.com', password: 'changed123', deviceId: 'D1' });
     assert.strictEqual(off.status, 403);
     assert.strictEqual(off.body.error.code, 'ACCOUNT_DEACTIVATED');
+
+    // Rate limit: 5 logins per email per 15 minutes, then 429 RATE_LIMITED.
+    await resetRateLimits();
+    for (let i = 0; i < 5; i++) {
+      assert.strictEqual((await post('/login', { email: 'Brute@Example.com', password: 'guess' + i, deviceId: 'D9' })).status, 401);
+    }
+    // Same email in another letter case still counts against the same budget.
+    const limited = await post('/login', { email: 'brute@example.com', password: 'guess5', deviceId: 'D9' });
+    assert.strictEqual(limited.status, 429);
+    assert.strictEqual(limited.body.error.code, 'RATE_LIMITED');
+    assert.strictEqual(limited.body.error.status, 429);
+    assert.ok(Number.isInteger(limited.body.error.retryAfter) && limited.body.error.retryAfter > 0);
+    // Another email is not affected.
+    assert.strictEqual((await post('/login', { email: 'other@example.com', password: 'guess', deviceId: 'D9' })).status, 401);
+    // After a reset the email can try again.
+    await resetRateLimits();
+    assert.strictEqual((await post('/login', { email: 'brute@example.com', password: 'guess', deviceId: 'D9' })).status, 401);
 
     log('authPassword.test.js: all assertions passed');
   } catch (err) {
