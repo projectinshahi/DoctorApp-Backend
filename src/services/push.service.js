@@ -329,7 +329,9 @@ function clamp(text, max) {
  * for themselves. "testing" and "1-14 mock" went out as announcements.
  */
 function testPublishedPayload(test, custom = {}) {
-  const kind = test.type === 'grand' ? 'New grand test' : 'New mock test';
+  // One name everywhere students see it: the app's tab is "Mock Tests", so
+  // every test announces as a mock test whatever its stored type.
+  const kind = 'New mock test';
   const exam = test.courseType?.title ?? null;
 
   const title = clamp(custom.title, NOTIFICATION_TITLE_MAX)
