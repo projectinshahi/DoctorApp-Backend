@@ -16,6 +16,7 @@ const cors = require('cors');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const errorHandler = require('./middleware/errorHandler');
+const { jsonBody } = require('./middleware/jsonBody');
 const authRoutes = require('./routes/auth.routes');
 const courseRoutes = require('./routes/course.routes');
 const subjectRoutes = require('./routes/subject.routes');
@@ -44,7 +45,7 @@ app.set('trust proxy', 1);
 
 
 app.use(cors());
-app.use(express.json());
+app.use(jsonBody); // 5mb, see middleware/jsonBody.js
 
 app.use('/api', healthRoutes);
 app.use('/api/auth', authRoutes);
