@@ -153,7 +153,9 @@ async function listQuizzes(req, res) {
       select: QUIZ_SELECT,
     });
 
-    return res.status(200).json({ quizzes });
+    // The admin's MCQ subject cards print "served of available" from these
+    // rows; without the counters every card read "0 of 0 questions used".
+    return res.status(200).json({ quizzes: await annotateQuizzes(quizzes) });
   } catch (error) {
     console.error('List quizzes error:', error);
     return res.status(500).json({ error: { message: 'Something went wrong while fetching quizzes' } });
@@ -177,21 +179,7 @@ async function getQuiz(req, res) {
 
     const { availableQuestions, isPinned } = await countAvailableQuestions(quiz);
 
-    return res.status(200).json({
-      quiz: {
-        ...quiz,
-        // "manual" means the admin pinned specific questions; "filter" means it
-        // takes whatever matches subject+topic+examTag. The client needs this to
-        // know whether a question picker or a filter editor is the right UI.
-        mode: isPinned ? 'manual' : 'filter',
-        availableQuestions,
-        // Flags a quiz that promises more questions than the bank can supply.
-        servedQuestions: quiz.questionCount
-          ? Math.min(quiz.questionCount, availableQuestions)
-          : availableQuestions,
-        isUnderfilled: quiz.questionCount !== null && availableQuestions < quiz.questionCount,
-      },
-    });
+    return res.status(200).json({ quiz: annotateQuiz(quiz, availableQuestions, isPinned) });
   } catch (error) {
     console.error('Get quiz error:', error);
     return res.status(500).json({ error: { message: 'Something went wrong while fetching the quiz' } });
@@ -421,6 +409,71 @@ async function countAvailableQuestions(quiz) {
   return { availableQuestions, isPinned: false };
 }
 
+/**
+ * A quiz plus the pool figures the admin needs: which mode it is in, how many
+ * questions it can draw on, how many it serves, and whether it promises more
+ * than the bank holds.
+ *
+ *   mode            "manual" = pinned questions; "filter" = subject+topic+examTag
+ *   availableQuestions  active pinned questions, or the active filter pool
+ *   servedQuestions     what one attempt gets (capped by questionCount)
+ */
+function annotateQuiz(quiz, availableQuestions, isPinned) {
+  return {
+    ...quiz,
+    mode: isPinned ? 'manual' : 'filter',
+    availableQuestions,
+    servedQuestions: quiz.questionCount
+      ? Math.min(quiz.questionCount, availableQuestions)
+      : availableQuestions,
+    isUnderfilled: quiz.questionCount !== null && availableQuestions < quiz.questionCount,
+  };
+}
+
+/**
+ * annotateQuiz for a whole list in a fixed number of queries, with the same
+ * rules as countAvailableQuestions (one per quiz would be two round trips per
+ * row). Pins are read as rows and counted here rather than grouped, and the
+ * pool is grouped on scalar columns only. A quiz with an examTag needs a tag
+ * join that groupBy cannot express, so those few are counted individually.
+ */
+async function annotateQuizzes(quizzes) {
+  if (quizzes.length === 0) return [];
+
+  const [pinnedRows, poolRows] = await Promise.all([
+    prisma.quizQuestion.findMany({
+      where: { quizId: { in: quizzes.map((q) => q.id) }, question: { status: 'active' } },
+      select: { quizId: true },
+    }),
+    prisma.question.groupBy({
+      by: ['subjectId', 'topicId'],
+      where: {
+        status: 'active',
+        subjectId: { in: [...new Set(quizzes.map((q) => q.subjectId))] },
+      },
+      _count: { id: true },
+    }),
+  ]);
+
+  const pinnedByQuiz = new Map();
+  for (const row of pinnedRows) {
+    pinnedByQuiz.set(row.quizId, (pinnedByQuiz.get(row.quizId) ?? 0) + 1);
+  }
+  const poolByTopic = new Map(
+    poolRows.map((r) => [`${r.subjectId}:${r.topicId}`, r._count.id]),
+  );
+
+  return Promise.all(quizzes.map(async (quiz) => {
+    const pinned = pinnedByQuiz.get(quiz.id) ?? 0;
+    if (pinned > 0) return annotateQuiz(quiz, pinned, true);
+    if (quiz.examTag) {
+      const availableQuestions = await prisma.question.count({ where: questionPoolWhere(quiz) });
+      return annotateQuiz(quiz, availableQuestions, false);
+    }
+    return annotateQuiz(quiz, poolByTopic.get(`${quiz.subjectId}:${quiz.topicId}`) ?? 0, false);
+  }));
+}
+
 // Picks `count` ids out of the pool at random.
 // ponytail: loads every matching id to sample in JS. Fine for a topic-sized
 // pool (hundreds); swap for `ORDER BY random() LIMIT n` raw SQL if a pool
@@ -553,10 +606,24 @@ async function readQuestionIds(body) {
   return { ids };
 }
 
-// GET /api/quizzes/:id/questions
-// The admin's editing view of a manual quiz: every pinned question with its
-// answer key, in the pinned order. A filter quiz returns an empty list and
-// mode "filter" — it has nothing pinned to edit.
+// Truthy query flag: ?pool=1 / ?pool=true.
+function readPoolFlag(query) {
+  const raw = String((query && query.pool) ?? '').trim().toLowerCase();
+  return raw === '1' || raw === 'true' || raw === 'yes';
+}
+
+// GET /api/quizzes/:id/questions[?pool=1]
+// The admin's editing view of a quiz's questions, answer key included.
+//   manual -> every pinned question, in the pinned order
+//   filter -> no pins, so `questions` is empty and `totalQuestions` 0 by
+//             default (the backup export/restore scripts read this as "nothing
+//             pinned"). With ?pool=1 it is instead the WHOLE pool the quiz
+//             draws from (subject + topic + examTag, active only), by id - what
+//             the admin's MCQ subject screen lists so each question can be
+//             edited. Not a per-student sample: questionCount only says how
+//             many one attempt gets.
+// Without ?pool the admin screen showed a filter quiz as empty even while
+// students were served its questions (e.g. 144 CSV-uploaded ones).
 async function listQuizQuestions(req, res) {
   try {
     const quizId = Number(req.params.id);
@@ -573,11 +640,38 @@ async function listQuizQuestions(req, res) {
       select: { displayOrder: true, question: { select: ADMIN_QUESTION_SELECT } },
     });
 
+    if (rows.length > 0) {
+      return res.status(200).json({
+        quizId,
+        mode: 'manual',
+        totalQuestions: rows.length,
+        questionCount: quiz.questionCount,
+        questions: rows.map((row) => ({ ...row.question, displayOrder: row.displayOrder })),
+      });
+    }
+
+    if (!readPoolFlag(req.query)) {
+      return res.status(200).json({
+        quizId,
+        mode: 'filter',
+        totalQuestions: 0,
+        questionCount: quiz.questionCount,
+        questions: [],
+      });
+    }
+
+    const pool = await prisma.question.findMany({
+      where: questionPoolWhere(quiz),
+      select: ADMIN_QUESTION_SELECT,
+      orderBy: { id: 'asc' },
+    });
+
     return res.status(200).json({
       quizId,
-      mode: rows.length > 0 ? 'manual' : 'filter',
-      totalQuestions: rows.length,
-      questions: rows.map((row) => ({ ...row.question, displayOrder: row.displayOrder })),
+      mode: 'filter',
+      totalQuestions: pool.length,
+      questionCount: quiz.questionCount,
+      questions: pool,
     });
   } catch (error) {
     console.error('List quiz questions error:', error);
@@ -712,6 +806,9 @@ module.exports = {
   countAvailableQuestions,
   // Exported for quiz.test.js — pure, no DB.
   questionPoolWhere,
+  annotateQuiz,
+  annotateQuizzes,
+  readPoolFlag,
   readExamTag,
   readQuestionCount,
 };
