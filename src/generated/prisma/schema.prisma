@@ -233,6 +233,11 @@ enum LessonType {
   quiz
 }
 
+enum VideoSource {
+  ai
+  teacher
+}
+
 model Lesson {
   id                Int          @id @default(autoincrement())
   chapterId         Int
@@ -262,6 +267,10 @@ model Lesson {
   // stay visible; only posting stops. Turning a discussion off should not
   // erase the discussion.
   commentsEnabled   Boolean      @default(true)
+  // Who made the lesson's videos. The student app's video section shows
+  // "AI Videos" and "Teacher's lessons" as separate sections, each only when
+  // it has something in it. Existing lessons are AI videos (the default).
+  videoSource       VideoSource  @default(ai)
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt
 

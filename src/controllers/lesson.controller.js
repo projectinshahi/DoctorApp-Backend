@@ -5,6 +5,7 @@ const prisma = require('../db');
 
 const VALID_LESSON_TYPES = ['video', 'text', 'quiz'];
 const VALID_ACCESS_TYPES = ['free', 'premium'];
+const VALID_VIDEO_SOURCES = ['ai', 'teacher'];
 const VALID_STATUSES = ['draft', 'published', 'archived'];
 const VALID_VIDEO_STATUSES = ['draft', 'published'];
 
@@ -60,6 +61,7 @@ const LESSON_SELECT = {
   isFreePreview: true,
   accessType: true,
   status: true,
+  videoSource: true,
   lessonPlans: {
     select: {
       plan: { select: { id: true, title: true, description: true, price: true, durationDays: true, isActive: true } },
@@ -331,7 +333,7 @@ async function createLesson(req, res) {
       title, description, type, videoUrl, videoPublicId,
       thumbnailUrl, thumbnailPublicId,
       noteUrl, notePublicId, noteFileType,
-      content, displayOrder, isFreePreview, accessType, status,
+      content, displayOrder, isFreePreview, accessType, status, videoSource,
     } = req.body;
 
     if (isNaN(chapterId)) {
@@ -357,6 +359,10 @@ async function createLesson(req, res) {
 
     if (accessType !== undefined && !VALID_ACCESS_TYPES.includes(accessType)) {
       return res.status(400).json({ error: { message: "accessType must be 'free' or 'premium'" } });
+    }
+
+    if (videoSource !== undefined && !VALID_VIDEO_SOURCES.includes(videoSource)) {
+      return res.status(400).json({ error: { message: "videoSource must be 'ai' or 'teacher'" } });
     }
 
     if (status !== undefined && !VALID_STATUSES.includes(status)) {
@@ -411,6 +417,7 @@ async function createLesson(req, res) {
         displayOrder: displayOrder !== undefined ? Number(displayOrder) : 0,
         isFreePreview: Boolean(isFreePreview) || false,
         accessType: accessType ?? 'free',
+        videoSource: videoSource ?? 'ai',
         status: status ?? 'draft',
         lessonPlans: { create: selection.ids.map((id) => ({ planId: id })) },
         videos: { create: videoSelection.rows },
@@ -634,7 +641,7 @@ async function updateLesson(req, res) {
       title, description, type, videoUrl, videoPublicId,
       thumbnailUrl, thumbnailPublicId,
       noteUrl, notePublicId, noteFileType,
-      content, displayOrder, isFreePreview, accessType, status,
+      content, displayOrder, isFreePreview, accessType, status, videoSource,
     } = req.body;
 
     const data = {};
@@ -665,6 +672,13 @@ async function updateLesson(req, res) {
         return res.status(400).json({ error: { message: "accessType must be 'free' or 'premium'" } });
       }
       data.accessType = accessType;
+    }
+
+    if (videoSource !== undefined) {
+      if (!VALID_VIDEO_SOURCES.includes(videoSource)) {
+        return res.status(400).json({ error: { message: "videoSource must be 'ai' or 'teacher'" } });
+      }
+      data.videoSource = videoSource;
     }
 
     if (status !== undefined) {
