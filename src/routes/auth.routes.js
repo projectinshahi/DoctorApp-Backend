@@ -27,7 +27,7 @@ router.post('/apple', ensureBody, perIp(20), appleSignIn);
 // checked by POST /apple like any other.
 router.post('/apple/callback', express.urlencoded({ extended: false }), (req, res) => {
   const params = new URLSearchParams(req.body).toString();
-  res.redirect(307, `intent://callback?${params}#Intent;package=com.keerthana.dr_app;scheme=signinwithapple;end`);
+  res.redirect(307, `intent://callback?${params}#Intent;package=com.drskmsacademy.app;scheme=signinwithapple;end`);
 });
 router.post('/admin/login', ensureBody, perIp(20), perEmail(5), adminLogin);
 router.post('/refresh', ensureBody, perIp(60), refreshAccessToken); // NEW — no auth middleware, the refresh token itself is the credential
