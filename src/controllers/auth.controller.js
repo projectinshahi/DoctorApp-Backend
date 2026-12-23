@@ -192,9 +192,15 @@ function decideLogin(previous, deviceId, now = Date.now()) {
 // Everything after "who is this?" is the same for every way of signing in:
 // the device lock, the session row and the tokens.
 async function startSession(res, user, deviceId, isNewUser) {
+  // App Store / Play review accounts (REVIEW_ACCOUNT_EMAILS) skip the device
+  // rule entirely: reviewers sign in on an iPhone and an iPad, or several
+  // testers at once, and a 409 would read to them as a broken login. Nothing
+  // is checked and nothing is revoked, so their sessions run side by side.
+  const reviewAccount = isReviewAccount(user.email);
+
   // First device wins: an account in active use on one device refuses a
   // second, rather than the second taking it over.
-  const previous = await prisma.session.findFirst({
+  const previous = reviewAccount ? null : await prisma.session.findFirst({
     where: { userId: user.id, revokedAt: null },
     orderBy: { createdAt: 'desc' },
     select: { deviceId: true, createdAt: true, lastSeenAt: true },
@@ -216,8 +222,9 @@ async function startSession(res, user, deviceId, isNewUser) {
   }
 
   // Allowed. Anything still open is now released — including the idle
-  // session this login is taking over from.
-  await revokeActiveSessions(user.id);
+  // session this login is taking over from. Not for a review account, whose
+  // other devices stay signed in.
+  if (!reviewAccount) await revokeActiveSessions(user.id);
 
   // Create the new session with a temporary unique placeholder token
   const session = await prisma.session.create({
@@ -359,12 +366,26 @@ const normaliseEmail = (email) => (typeof email === 'string' ? email.trim().toLo
 // receive mail). Case-insensitive and trimmed; empty or unset means nobody
 // bypasses. Read on every call, so changing the env var needs no code change.
 function isOtpBypassed(email) {
-  if (!email) return false;
-  return (process.env.OTP_BYPASS_EMAILS || '')
+  return emailListed(process.env.OTP_BYPASS_EMAILS, email);
+}
+
+// REVIEW_ACCOUNT_EMAILS: comma-separated emails exempt from the one-device
+// rule (startSession) — the App Store / Play review demo accounts. Same
+// format and rules as OTP_BYPASS_EMAILS; empty or unset means nobody. Kept
+// separate from it so that listing a test account for the OTP bypass does
+// not also lift its device limit.
+function isReviewAccount(email) {
+  return emailListed(process.env.REVIEW_ACCOUNT_EMAILS, email);
+}
+
+function emailListed(list, email) {
+  const wanted = normaliseEmail(email);
+  if (!wanted) return false;
+  return (list || '')
     .split(',')
     .map(normaliseEmail)
     .filter(Boolean)
-    .includes(email);
+    .includes(wanted);
 }
 
 const OTP_TTL_MS = 10 * 60 * 1000;
@@ -897,5 +918,5 @@ module.exports = {
   googleSignIn, appleSignIn, refreshAccessToken, logout,
   register, login, verifyLoginOtp, verifyOtp, resendOtp, forgotPassword, resetPassword,
   // Exported for auth.test.js — pure, no DB.
-  decideLogin, IDLE_RELEASE_MS, isOtpBypassed,
+  decideLogin, IDLE_RELEASE_MS, isOtpBypassed, isReviewAccount,
 };

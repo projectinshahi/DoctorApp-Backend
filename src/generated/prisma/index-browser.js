@@ -244,6 +244,7 @@ exports.Prisma.LessonScalarFieldEnum = {
   status: 'status',
   quizId: 'quizId',
   commentsEnabled: 'commentsEnabled',
+  videoSource: 'videoSource',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -606,6 +607,11 @@ exports.LessonType = exports.$Enums.LessonType = {
   video: 'video',
   text: 'text',
   quiz: 'quiz'
+};
+
+exports.VideoSource = exports.$Enums.VideoSource = {
+  ai: 'ai',
+  teacher: 'teacher'
 };
 
 exports.Difficulty = exports.$Enums.Difficulty = {

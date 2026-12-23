@@ -97,6 +97,9 @@ async function getSelectedCourseContent(req, res) {
             displayOrder: true,
             isFreePreview: true,
             accessType: true,
+            // "ai" or "teacher": which section of the app's video tab the
+            // lesson is listed in.
+            videoSource: true,
             // Per-video free / premium decides what opens, so the tree needs
             // the rows to draw a padlock that tells the truth.
             // Draft videos are the admin's work in progress, never a student's.

@@ -272,6 +272,14 @@ export const LessonType: {
 export type LessonType = (typeof LessonType)[keyof typeof LessonType]
 
 
+export const VideoSource: {
+  ai: 'ai',
+  teacher: 'teacher'
+};
+
+export type VideoSource = (typeof VideoSource)[keyof typeof VideoSource]
+
+
 export const Difficulty: {
   easy: 'easy',
   medium: 'medium',
@@ -313,6 +321,10 @@ export const AccessType: typeof $Enums.AccessType
 export type LessonType = $Enums.LessonType
 
 export const LessonType: typeof $Enums.LessonType
+
+export type VideoSource = $Enums.VideoSource
+
+export const VideoSource: typeof $Enums.VideoSource
 
 export type Difficulty = $Enums.Difficulty
 
@@ -16035,6 +16047,7 @@ export namespace Prisma {
     status: $Enums.CourseStatus | null
     quizId: number | null
     commentsEnabled: boolean | null
+    videoSource: $Enums.VideoSource | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -16060,6 +16073,7 @@ export namespace Prisma {
     status: $Enums.CourseStatus | null
     quizId: number | null
     commentsEnabled: boolean | null
+    videoSource: $Enums.VideoSource | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -16085,6 +16099,7 @@ export namespace Prisma {
     status: number
     quizId: number
     commentsEnabled: number
+    videoSource: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -16128,6 +16143,7 @@ export namespace Prisma {
     status?: true
     quizId?: true
     commentsEnabled?: true
+    videoSource?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -16153,6 +16169,7 @@ export namespace Prisma {
     status?: true
     quizId?: true
     commentsEnabled?: true
+    videoSource?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -16178,6 +16195,7 @@ export namespace Prisma {
     status?: true
     quizId?: true
     commentsEnabled?: true
+    videoSource?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -16290,6 +16308,7 @@ export namespace Prisma {
     status: $Enums.CourseStatus
     quizId: number | null
     commentsEnabled: boolean
+    videoSource: $Enums.VideoSource
     createdAt: Date
     updatedAt: Date
     _count: LessonCountAggregateOutputType | null
@@ -16334,6 +16353,7 @@ export namespace Prisma {
     status?: boolean
     quizId?: boolean
     commentsEnabled?: boolean
+    videoSource?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     chapter?: boolean | ChapterDefaultArgs<ExtArgs>
@@ -16368,6 +16388,7 @@ export namespace Prisma {
     status?: boolean
     quizId?: boolean
     commentsEnabled?: boolean
+    videoSource?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     chapter?: boolean | ChapterDefaultArgs<ExtArgs>
@@ -16395,6 +16416,7 @@ export namespace Prisma {
     status?: boolean
     quizId?: boolean
     commentsEnabled?: boolean
+    videoSource?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     chapter?: boolean | ChapterDefaultArgs<ExtArgs>
@@ -16422,11 +16444,12 @@ export namespace Prisma {
     status?: boolean
     quizId?: boolean
     commentsEnabled?: boolean
+    videoSource?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LessonOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "chapterId" | "title" | "description" | "type" | "videoUrl" | "videoPublicId" | "thumbnailUrl" | "thumbnailPublicId" | "noteUrl" | "notePublicId" | "noteFileType" | "durationSeconds" | "content" | "displayOrder" | "isFreePreview" | "accessType" | "status" | "quizId" | "commentsEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["lesson"]>
+  export type LessonOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "chapterId" | "title" | "description" | "type" | "videoUrl" | "videoPublicId" | "thumbnailUrl" | "thumbnailPublicId" | "noteUrl" | "notePublicId" | "noteFileType" | "durationSeconds" | "content" | "displayOrder" | "isFreePreview" | "accessType" | "status" | "quizId" | "commentsEnabled" | "videoSource" | "createdAt" | "updatedAt", ExtArgs["result"]["lesson"]>
   export type LessonInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chapter?: boolean | ChapterDefaultArgs<ExtArgs>
     quiz?: boolean | Lesson$quizArgs<ExtArgs>
@@ -16480,6 +16503,7 @@ export namespace Prisma {
       status: $Enums.CourseStatus
       quizId: number | null
       commentsEnabled: boolean
+      videoSource: $Enums.VideoSource
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["lesson"]>
@@ -16933,6 +16957,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Lesson", 'CourseStatus'>
     readonly quizId: FieldRef<"Lesson", 'Int'>
     readonly commentsEnabled: FieldRef<"Lesson", 'Boolean'>
+    readonly videoSource: FieldRef<"Lesson", 'VideoSource'>
     readonly createdAt: FieldRef<"Lesson", 'DateTime'>
     readonly updatedAt: FieldRef<"Lesson", 'DateTime'>
   }
@@ -53247,6 +53272,7 @@ export namespace Prisma {
     status: 'status',
     quizId: 'quizId',
     commentsEnabled: 'commentsEnabled',
+    videoSource: 'videoSource',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -53796,6 +53822,20 @@ export namespace Prisma {
    * Reference to a field of type 'LessonType[]'
    */
   export type ListEnumLessonTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LessonType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'VideoSource'
+   */
+  export type EnumVideoSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VideoSource'>
+    
+
+
+  /**
+   * Reference to a field of type 'VideoSource[]'
+   */
+  export type ListEnumVideoSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VideoSource[]'>
     
 
 
@@ -54648,6 +54688,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFilter<"Lesson"> | $Enums.CourseStatus
     quizId?: IntNullableFilter<"Lesson"> | number | null
     commentsEnabled?: BoolFilter<"Lesson"> | boolean
+    videoSource?: EnumVideoSourceFilter<"Lesson"> | $Enums.VideoSource
     createdAt?: DateTimeFilter<"Lesson"> | Date | string
     updatedAt?: DateTimeFilter<"Lesson"> | Date | string
     chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
@@ -54681,6 +54722,7 @@ export namespace Prisma {
     status?: SortOrder
     quizId?: SortOrderInput | SortOrder
     commentsEnabled?: SortOrder
+    videoSource?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     chapter?: ChapterOrderByWithRelationInput
@@ -54717,6 +54759,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFilter<"Lesson"> | $Enums.AccessType
     status?: EnumCourseStatusFilter<"Lesson"> | $Enums.CourseStatus
     commentsEnabled?: BoolFilter<"Lesson"> | boolean
+    videoSource?: EnumVideoSourceFilter<"Lesson"> | $Enums.VideoSource
     createdAt?: DateTimeFilter<"Lesson"> | Date | string
     updatedAt?: DateTimeFilter<"Lesson"> | Date | string
     chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
@@ -54750,6 +54793,7 @@ export namespace Prisma {
     status?: SortOrder
     quizId?: SortOrderInput | SortOrder
     commentsEnabled?: SortOrder
+    videoSource?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LessonCountOrderByAggregateInput
@@ -54783,6 +54827,7 @@ export namespace Prisma {
     status?: EnumCourseStatusWithAggregatesFilter<"Lesson"> | $Enums.CourseStatus
     quizId?: IntNullableWithAggregatesFilter<"Lesson"> | number | null
     commentsEnabled?: BoolWithAggregatesFilter<"Lesson"> | boolean
+    videoSource?: EnumVideoSourceWithAggregatesFilter<"Lesson"> | $Enums.VideoSource
     createdAt?: DateTimeWithAggregatesFilter<"Lesson"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Lesson"> | Date | string
   }
@@ -57862,6 +57907,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -57895,6 +57941,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -57923,6 +57970,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -57956,6 +58004,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -57987,6 +58036,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58009,6 +58059,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58034,6 +58085,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61144,6 +61196,13 @@ export namespace Prisma {
     not?: NestedEnumLessonTypeFilter<$PrismaModel> | $Enums.LessonType
   }
 
+  export type EnumVideoSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoSource | EnumVideoSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoSourceFilter<$PrismaModel> | $Enums.VideoSource
+  }
+
   export type ChapterScalarRelationFilter = {
     is?: ChapterWhereInput
     isNot?: ChapterWhereInput
@@ -61195,6 +61254,7 @@ export namespace Prisma {
     status?: SortOrder
     quizId?: SortOrder
     commentsEnabled?: SortOrder
+    videoSource?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -61228,6 +61288,7 @@ export namespace Prisma {
     status?: SortOrder
     quizId?: SortOrder
     commentsEnabled?: SortOrder
+    videoSource?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -61253,6 +61314,7 @@ export namespace Prisma {
     status?: SortOrder
     quizId?: SortOrder
     commentsEnabled?: SortOrder
+    videoSource?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -61273,6 +61335,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLessonTypeFilter<$PrismaModel>
     _max?: NestedEnumLessonTypeFilter<$PrismaModel>
+  }
+
+  export type EnumVideoSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoSource | EnumVideoSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoSourceWithAggregatesFilter<$PrismaModel> | $Enums.VideoSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVideoSourceFilter<$PrismaModel>
+    _max?: NestedEnumVideoSourceFilter<$PrismaModel>
   }
 
   export type LessonScalarRelationFilter = {
@@ -64885,6 +64957,10 @@ export namespace Prisma {
     set?: $Enums.LessonType
   }
 
+  export type EnumVideoSourceFieldUpdateOperationsInput = {
+    set?: $Enums.VideoSource
+  }
+
   export type ChapterUpdateOneRequiredWithoutLessonsNestedInput = {
     create?: XOR<ChapterCreateWithoutLessonsInput, ChapterUncheckedCreateWithoutLessonsInput>
     connectOrCreate?: ChapterCreateOrConnectWithoutLessonsInput
@@ -67115,6 +67191,13 @@ export namespace Prisma {
     not?: NestedEnumLessonTypeFilter<$PrismaModel> | $Enums.LessonType
   }
 
+  export type NestedEnumVideoSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoSource | EnumVideoSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoSourceFilter<$PrismaModel> | $Enums.VideoSource
+  }
+
   export type NestedEnumLessonTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.LessonType | EnumLessonTypeFieldRefInput<$PrismaModel>
     in?: $Enums.LessonType[] | ListEnumLessonTypeFieldRefInput<$PrismaModel>
@@ -67123,6 +67206,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLessonTypeFilter<$PrismaModel>
     _max?: NestedEnumLessonTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVideoSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoSource | EnumVideoSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoSource[] | ListEnumVideoSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoSourceWithAggregatesFilter<$PrismaModel> | $Enums.VideoSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVideoSourceFilter<$PrismaModel>
+    _max?: NestedEnumVideoSourceFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -70128,6 +70221,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     quiz?: QuizCreateNestedOneWithoutLessonInput
@@ -70159,6 +70253,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -70360,6 +70455,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFilter<"Lesson"> | $Enums.CourseStatus
     quizId?: IntNullableFilter<"Lesson"> | number | null
     commentsEnabled?: BoolFilter<"Lesson"> | boolean
+    videoSource?: EnumVideoSourceFilter<"Lesson"> | $Enums.VideoSource
     createdAt?: DateTimeFilter<"Lesson"> | Date | string
     updatedAt?: DateTimeFilter<"Lesson"> | Date | string
   }
@@ -70837,6 +70933,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -70869,6 +70966,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -70932,6 +71030,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -70964,6 +71063,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -71007,6 +71107,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -71039,6 +71140,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     savedBy?: SavedLessonUncheckedCreateNestedManyWithoutLessonInput
@@ -71124,6 +71226,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -71156,6 +71259,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     savedBy?: SavedLessonUncheckedUpdateManyWithoutLessonNestedInput
@@ -72204,6 +72308,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -72235,6 +72340,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -72396,6 +72502,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -72427,6 +72534,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -73435,6 +73543,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -73467,6 +73576,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -73586,6 +73696,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -73618,6 +73729,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -73943,6 +74055,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -73975,6 +74088,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -74094,6 +74208,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -74126,6 +74241,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -75467,6 +75583,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -75499,6 +75616,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -75734,6 +75852,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -75766,6 +75885,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -76689,6 +76809,7 @@ export namespace Prisma {
     accessType?: $Enums.AccessType
     status?: $Enums.CourseStatus
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     chapter: ChapterCreateNestedOneWithoutLessonsInput
@@ -76721,6 +76842,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
     lessonPlans?: LessonPlanUncheckedCreateNestedManyWithoutLessonInput
@@ -76951,6 +77073,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapter?: ChapterUpdateOneRequiredWithoutLessonsNestedInput
@@ -76983,6 +77106,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -79178,6 +79302,7 @@ export namespace Prisma {
     status?: $Enums.CourseStatus
     quizId?: number | null
     commentsEnabled?: boolean
+    videoSource?: $Enums.VideoSource
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -79217,6 +79342,7 @@ export namespace Prisma {
     accessType?: EnumAccessTypeFieldUpdateOperationsInput | $Enums.AccessType
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneWithoutLessonNestedInput
@@ -79248,6 +79374,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonPlans?: LessonPlanUncheckedUpdateManyWithoutLessonNestedInput
@@ -79278,6 +79405,7 @@ export namespace Prisma {
     status?: EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
     quizId?: NullableIntFieldUpdateOperationsInput | number | null
     commentsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    videoSource?: EnumVideoSourceFieldUpdateOperationsInput | $Enums.VideoSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
