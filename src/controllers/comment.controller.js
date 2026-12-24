@@ -104,7 +104,7 @@ async function readableLesson(userId, lessonId) {
   ]);
 
   if (lessonAccess(lesson, access, course?.accessType).locked) {
-    return { error: { status: 403, message: 'This lesson is locked. Subscribe to join the discussion.' } };
+    return { error: { status: 403, message: 'This lesson is locked.' } };
   }
   return { lesson };
 }

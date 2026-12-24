@@ -204,7 +204,7 @@ async function startTestAttempt(req, res) {
       return res.status(403).json({
         error: {
           code: 'SUBSCRIPTION_REQUIRED',
-          message: 'Mock tests are part of a subscription. Subscribe to sit this paper.',
+          message: 'This paper is locked. Mock tests are not included in your current plan.',
           feature: 'mock',
         },
       });
