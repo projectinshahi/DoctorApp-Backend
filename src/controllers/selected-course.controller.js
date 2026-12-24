@@ -444,7 +444,7 @@ async function loadStudentQuiz(userId, lessonId) {
   const access = await getCourseAccess(userId, user.selectedCourseId, { user });
 
   if (!isLessonUnlocked(lesson, access, courseAccessOf(user))) {
-    return deny(403, 'This lesson is locked. Subscribe to unlock it.', {
+    return deny(403, 'This lesson is locked.', {
       requiredPlans: lesson.lessonPlans.map((lp) => lp.plan),
     });
   }

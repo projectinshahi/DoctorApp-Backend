@@ -1,4 +1,5 @@
 const cloudinary = require('cloudinary').v2;
+const { avatarFolder } = require('../services/avatar.service');
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -11,7 +12,9 @@ cloudinary.config({
 async function getUploadSignature(req, res) {
   try {
     const timestamp = Math.round(Date.now() / 1000);
-    const folder = 'user-avatars';
+    // Per student, so account deletion can prove whose picture it is. The app
+    // sends back whatever folder it is given.
+    const folder = avatarFolder(req.user.userId);
 
     const signature = cloudinary.utils.api_sign_request(
       { timestamp, folder },

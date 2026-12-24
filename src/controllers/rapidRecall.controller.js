@@ -522,7 +522,7 @@ async function getStudentRapidRecall(req, res) {
       return res.status(403).json({
         error: {
           code: 'SUBSCRIPTION_REQUIRED',
-          message: 'Rapid Recall is part of a subscription. Subscribe to open this deck.',
+          message: 'This deck is locked. Rapid Recall is not included in your current plan.',
           feature: 'rapid_recall',
         },
       });

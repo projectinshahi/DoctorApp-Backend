@@ -156,7 +156,8 @@ const UPDATED = (fullAccess) => ({
   assert.strictEqual(res.body.deleted, true);
   assert.strictEqual(transactions, 1);
   assert.deepStrictEqual(log.map((c) => `${c.model}.${c.op}`),
-    ['session.deleteMany', 'subscription.deleteMany', 'user.delete']);
+    ['user.findUnique', 'session.deleteMany', 'subscription.deleteMany', 'user.delete'],
+    'avatar URL read first, then the same erase');
 
   process.stdout.write('adminStudentActions.test.js: all passed\n');
 })().catch((err) => { process.stderr.write(`${err.stack}\n${errors.join('\n')}\n`); process.exit(1); });

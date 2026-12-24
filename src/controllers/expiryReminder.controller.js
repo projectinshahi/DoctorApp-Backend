@@ -26,9 +26,8 @@ function reminderPayload({ courseTitle, daysLeft, subscriptionId, courseId }) {
 
   return {
     title: `Your ${courseTitle} plan ends ${when}`,
-    body: daysLeft <= 1
-      ? 'Renew now to keep your lessons, tests and rapid recall.'
-      : 'Renew to keep your lessons, tests and rapid recall without a break.',
+    // States facts only: store builds of the app may not urge a renewal.
+    body: 'Your lessons, tests and rapid recall stay open until then.',
     data: { type: 'subscription_expiring', subscriptionId, courseId, daysLeft },
   };
 }
