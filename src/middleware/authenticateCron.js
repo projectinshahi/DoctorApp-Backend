@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+const { verifyAdminToken } = require('../services/adminAuth.service');
 
 /**
  * Lets either an admin or the scheduler through.
@@ -7,7 +7,7 @@ const jwt = require('jsonwebtoken');
  * tokens still work, so the endpoint can be triggered by hand from the panel
  * when someone wants the reminders out now.
  */
-function authenticateCron(req, res, next) {
+async function authenticateCron(req, res, next) {
   const secret = process.env.CRON_SECRET;
   const supplied = req.headers['x-cron-key'];
 
@@ -20,16 +20,18 @@ function authenticateCron(req, res, next) {
 
   const header = req.headers.authorization;
   if (header && header.startsWith('Bearer ')) {
-    try {
-      const decoded = jwt.verify(header.split(' ')[1], process.env.ADMIN_JWT_SECRET);
-      if (decoded.role === 'admin') {
-        req.admin = decoded;
-        req.caller = 'admin';
-        return next();
-      }
-    } catch {
-      // falls through to the 401 below
+    const result = await verifyAdminToken(header.split(' ')[1]);
+    if (result.ok) {
+      req.admin = result.admin;
+      req.caller = 'admin';
+      return next();
     }
+    if (result.status === 503) {
+      return res.status(503).json({
+        error: { code: 'SERVICE_UNAVAILABLE', message: result.message, status: 503 },
+      });
+    }
+    // Any other refusal gets the 401 below.
   }
 
   return res.status(401).json({

@@ -1,8 +1,6 @@
-const jwt = require('jsonwebtoken');
+const { verifyAdminToken } = require('../services/adminAuth.service');
 
-const JWT_SECRET = process.env.ADMIN_JWT_SECRET;
-
-function authenticateAdmin(req, res, next) {
+async function authenticateAdmin(req, res, next) {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -11,24 +9,16 @@ function authenticateAdmin(req, res, next) {
     });
   }
 
-  const token = authHeader.split(' ')[1];
+  const result = await verifyAdminToken(authHeader.split(' ')[1]);
 
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-
-    if (decoded.role !== 'admin') {
-      return res.status(403).json({
-        error: { message: 'Admin access required', status: 403 },
-      });
-    }
-
-    req.admin = decoded; // { adminId, role, iat, exp }
-    next();
-  } catch (err) {
-    return res.status(401).json({
-      error: { message: 'Invalid or expired token', status: 401 },
+  if (!result.ok) {
+    return res.status(result.status).json({
+      error: { message: result.message, status: result.status },
     });
   }
+
+  req.admin = result.admin; // { adminId, role, iat, exp }
+  next();
 }
 
 module.exports = authenticateAdmin;

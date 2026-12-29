@@ -1,9 +1,7 @@
 const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
 
 const prisma = require('../db');
-
-const JWT_SECRET = process.env.ADMIN_JWT_SECRET;
+const { signAdminToken } = require('../services/adminAuth.service');
 
 async function adminLogin(req, res) {
   try {
@@ -37,11 +35,7 @@ async function adminLogin(req, res) {
       });
     }
 
-    const token = jwt.sign(
-      { adminId: admin.id, role: admin.role },
-      JWT_SECRET,
-      { expiresIn: '8h' }
-    );
+    const token = signAdminToken(admin);
 
     return res.status(200).json({
       token,
@@ -74,8 +68,9 @@ async function getAdminProfile(req, res) {
     const admin = await prisma.admin.findUnique({
       where: { id: req.admin.adminId }, select: ADMIN_SELECT,
     });
-    // The token verified but the row is gone — a deleted admin holding a valid
-    // 8h token. 401 rather than 404: the answer is to log in again.
+    // authenticateAdmin already refuses a deleted or disabled admin; this
+    // covers one removed in between. 401 rather than 404: the answer is to log
+    // in again.
     if (!admin) {
       return res.status(401).json({ error: { message: 'This admin account no longer exists' } });
     }
@@ -184,19 +179,17 @@ async function changeAdminPassword(req, res) {
       return res.status(400).json({ error: { message: 'The new password must be different from the current one' } });
     }
 
+    const passwordHash = await bcrypt.hash(newPassword, 10);
     await prisma.admin.update({
       where: { id: admin.id },
-      data: { password: await bcrypt.hash(newPassword, 10) },
+      data: { password: passwordHash },
     });
 
     // A fresh token, so the panel can carry on without a re-login.
-    //
-    // ponytail: tokens minted before this change stay valid until they expire
-    // (8h), because admin auth is stateless — there is no session row to
-    // revoke. Fine for "I want a better password", not enough for "my password
-    // leaked". Add a tokenVersion column to the admins table and check it in
-    // authenticateAdmin if that second case ever comes up.
-    const token = jwt.sign({ adminId: admin.id, role: admin.role }, JWT_SECRET, { expiresIn: '8h' });
+    // It must be signed from the new hash: every token issued under the old
+    // password, including the one that made this request, stopped working with
+    // the update above (adminAuth.service.js).
+    const token = signAdminToken({ ...admin, password: passwordHash });
 
     return res.status(200).json({
       message: 'Password changed',

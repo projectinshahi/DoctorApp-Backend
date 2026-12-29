@@ -5,15 +5,21 @@
 //   node scripts/bench.js                        → production
 //   node scripts/bench.js http://localhost:3000  → a local server
 //
+// Needs a real admin token in BENCH_ADMIN_TOKEN: the `token` returned by
+// POST /api/auth/admin/login on the same server. One signed here from
+// ADMIN_JWT_SECRET would be refused, because admin tokens are checked against
+// the admin's current password.
+//
 // Reports the MEDIAN of several warm runs. The first run is thrown away on
 // purpose: it wakes the database and measures Neon, not your change.
-require('dotenv').config({ quiet: true });
-const jwt = require('jsonwebtoken');
-
 const BASE = process.argv[2] || 'https://doctorapp-backend-4ejp.onrender.com';
 const RUNS = 6;
 
-const admin = jwt.sign({ adminId: 1, role: 'admin' }, process.env.ADMIN_JWT_SECRET, { expiresIn: '10m' });
+const admin = process.env.BENCH_ADMIN_TOKEN;
+if (!admin) {
+  console.error('Set BENCH_ADMIN_TOKEN to the token from POST /api/auth/admin/login on the server you are timing.');
+  process.exit(1);
+}
 
 const ENDPOINTS = [
   ['no database at all', '/api/health', false],
