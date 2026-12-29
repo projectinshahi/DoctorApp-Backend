@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Doctor App \u2014 Question Bank & Quiz",
-    "description": "Admin flows for the question bank, quizzes, lesson containers, Rapid Recall decks and Grand Tests, plus student quiz and test flows.\n\nSETUP:\n1. Set baseUrl and the IDs for your own data.\n2. Run 'Admin login' FIRST \u2014 it saves the admin token automatically.\n3. Set studentToken to a valid student access token before running student requests.\n\nAdmin requests use the collection token. Student requests override it with studentToken.",
+    "description": "Admin flows for the question bank, quizzes, lesson containers, Rapid Recall decks and Grand Tests, plus student quiz and test flows.\n\nSETUP:\n1. Set baseUrl and the IDs for your own data.\n2. Set adminEmail and adminPassword to your admin login (empty here; do not commit real values).\n3. Run 'Admin login' FIRST \u2014 it saves the admin token automatically.\n4. Set studentToken to a valid student access token before running student requests.\n\nAdmin requests use the collection token. Student requests override it with studentToken.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -21,6 +21,14 @@
     },
     {
       "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminEmail",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
       "value": ""
     },
     {
@@ -73,7 +81,7 @@
     },
     {
       "key": "studentToken",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjI4LCJyb2xlIjoic3R1ZGVudCIsInNlc3Npb25JZCI6NTEsImlhdCI6MTc4NzU0NDczOCwiZXhwIjoxNzg3NTY2MzM4fQ.uIaqGGuEIOhcA2iEXKvM5GI8dK3Y2E8AOkrCo39yDbY",
+      "value": "",
       "type": "string"
     }
   ],
@@ -117,7 +125,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@yourapp.com\",\n  \"password\": \"REPLACE_WITH_YOUR_PASSWORD\"\n}"
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/admin/login",
